@@ -17,7 +17,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ol: (p) => <ol className="mt-5 list-decimal space-y-2.5 pl-6 text-[17px] text-ink/80 marker:font-medium marker:text-ink" {...p} />,
     blockquote: (p) => <blockquote className="d my-10 border-l-[3px] border-acc pl-6 text-2xl leading-snug text-ink [&_p]:mt-0 [&_p]:text-[inherit] [&_p]:leading-[inherit] [&_p]:text-ink" {...p} />,
     code: (p) => <code className="id rounded-[6px] bg-s2 px-1.5 py-0.5 text-ink" {...p} />,
-    hr: () => <hr className="my-12 border-line" />,
+    // eslint-disable-next-line @next/next/no-img-element
+    img: ({ alt = "", ...p }) => <img alt={alt} loading="lazy" decoding="async" className="my-10 w-full rounded-mod bg-s2" {...p} />,
+    hr: () =><hr className="my-12 border-line" />,
     table: (p) => <div className="mod my-8 overflow-x-auto"><table className="w-full text-left text-[15px]" {...p} /></div>,
     thead: (p) => <thead className="mod-t border-b border-line" {...p} />,
     th: (p) => <th className="px-5 py-3 font-medium" {...p} />,

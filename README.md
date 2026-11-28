@@ -47,6 +47,27 @@ Their drawings render on the server too, so they appear without JavaScript and t
 
 ## Blog
 
+### Writing and publishing in the browser
+
+```bash
+npm run admin    # http://localhost:3000/admin
+```
+
+- **Posts** lists every post with its state: Draft, Not published, Published, or Unpublished changes.
+- **New post / edit**: title, description, URL slug, date, topic, cover image, and a Markdown body with a formatting bar
+  (⌘B, ⌘I, ⌘K) and image upload (button, drag and drop, or paste). **Preview** shows the real post page.
+- **Save draft** (⌘S) writes `src/content/blog/<slug>.mdx` on this computer only. The body is checked as MDX on every save,
+  so a stray `<` or `{` is caught here and not on Vercel.
+- **Publish** removes `draft`, then commits only that post and the images it uses (`public/assets/img/blog/<slug>/`) and
+  pushes the current branch. Vercel deploys the push. **Unpublish** and **Delete** commit and push the same way.
+- The slug is fixed once a post is published, so links keep working.
+
+The editor only exists under `npm run admin`, which binds to 127.0.0.1. It is a 404 under `npm run dev`, in production,
+and on Vercel; its API also requires a localhost `Host` and an `X-Blog-Admin` header. Code: `src/app/admin/`,
+`src/components/admin/Editor.tsx`, `src/lib/admin/`.
+
+### Writing by hand
+
 Add a post by dropping an `.mdx` file into `src/content/blog/` — see `src/content/blog/README.md`.
 The four posts there now are samples assembled from the site's own copy; replace them with real articles.
 Reading time and the table of contents are worked out from the file. Post styling lives in `src/mdx-components.tsx`.

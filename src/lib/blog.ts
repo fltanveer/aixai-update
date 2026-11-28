@@ -35,7 +35,15 @@ function readFacts(slug: string) {
 
 export async function loadPost(slug: string): Promise<{ meta: Post; Content: ComponentType } | null> {
   if (!getSlugs().includes(slug)) return null;
-  const mod = await import(`@/content/blog/${slug}.mdx`);
+  let mod;
+  try {
+    mod = await import(`@/content/blog/${slug}.mdx`);
+  } catch (e) {
+    // In dev, a post created while the server runs (e.g. from /admin) is unknown to the bundler for a few seconds.
+    // Skip it rather than take every page down with it; in a production build all posts are compiled up front.
+    if (process.env.NODE_ENV === "production") throw e;
+    return null;
+  }
   return { meta: { slug, ...(mod.metadata as PostMeta), ...readFacts(slug) }, Content: mod.default };
 }
 
