@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "admin": "BLOG_ADMIN=1 next dev --hostname 127.0.0.1",
+    "admin": "node scripts/admin.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "convert": "python3 scripts/convert-v5.py"
+    "convert": "python3 scripts/convert-v5.py",
+    "update": "node scripts/update.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.0",

@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { compile } from "@mdx-js/mdx";
@@ -9,8 +10,12 @@ import { slugify } from "@/lib/slug";
 
 /*
  * Server side of the local blog editor (/admin). It reads and writes the .mdx files in
- * src/content/blog, stores uploaded images under public/assets/img/blog, and publishes by
- * committing one post (plus the images it uses) and pushing, which makes Vercel redeploy.
+ * src/content/blog and stores uploaded images under public/assets/img/blog.
+ *
+ * Publishing builds one commit with the post (and the images it uses) on top of origin/main,
+ * in a temporary index, so the writer's own checkout is never committed to or moved. The commit
+ * is pushed to main when the writer may push there (the site goes live via Vercel); otherwise to
+ * a review branch, blog/<slug>, for the site owner to merge from a pull request.
  *
  * Everything here only runs under `npm run admin`; see isAdminEnabled().
  */
@@ -20,6 +25,8 @@ const ROOT = process.cwd();
 const POSTS_DIR = path.join(ROOT, "src", "content", "blog");
 const IMG_DIR = path.join(ROOT, "public", "assets", "img", "blog");
 const IMG_URL = "/assets/img/blog";
+const STATE_FILE = path.join(ROOT, ".blog-admin", "state.json");
+const BASE = "main";
 
 export const RESERVED_SLUGS = new Set(["new", "rss.xml"]);
 export const IMAGE_TYPES: Record<string, string> = {
@@ -32,9 +39,13 @@ export const IMAGE_TYPES: Record<string, string> = {
 };
 export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 
-export type Status = "draft" | "published" | "changed" | "unpublished";
+/**
+ * draft: not on the site and marked draft · unpublished: ready but never sent · review: sent, waiting for the owner to merge
+ * published: the site has exactly this version · changed: on the site, with local edits not sent yet
+ */
+export type Status = "draft" | "unpublished" | "review" | "published" | "changed";
 export type EditablePost = { slug: string; meta: PostMeta; body: string };
-export type PostSummary = { slug: string; title: string; date: string; tag?: string; draft: boolean; status: Status };
+export type PostSummary = { slug: string; title: string; date: string; tag?: string; draft: boolean; status: Status; onSite: boolean; reviewUrl?: string };
 
 /** The editor exists only on a dev server started with `npm run admin` (bound to 127.0.0.1). */
 export const isAdminEnabled = () => process.env.NODE_ENV === "development" && process.env.BLOG_ADMIN === "1";
@@ -51,7 +62,8 @@ export function assertSlug(slug: string) {
 }
 
 const postFile = (slug: string) => path.join(POSTS_DIR, `${slug}.mdx`);
-const rel = (abs: string) => path.relative(ROOT, abs);
+/** Repository path with forward slashes, as git wants it on every OS. */
+const rel = (abs: string) => path.relative(ROOT, abs).split(path.sep).join("/");
 const exists = (p: string) => fs.access(p).then(() => true, () => false);
 
 /* ---------- reading and writing .mdx ---------- */
@@ -63,7 +75,7 @@ function parse(slug: string, raw: string): EditablePost {
   if (!m) return { slug, meta: { title: slug, description: "", date: today() }, body: raw };
   // The metadata block is a plain object literal written by hand or by this editor; evaluate it as such.
   const meta = new Function(`return (${m[1]});`)() as PostMeta;
-  return { slug, meta, body: raw.slice(m[0].length).replace(/^\n+/, "") };
+  return { slug, meta, body: raw.slice(m[0].length).replace(/^(\r?\n)+/, "") };
 }
 
 function serialize({ meta, body }: Pick<EditablePost, "meta" | "body">): string {
@@ -79,7 +91,7 @@ function serialize({ meta, body }: Pick<EditablePost, "meta" | "body">): string 
   const lines = fields
     .filter(([, v]) => v !== undefined && v !== "")
     .map(([k, v]) => `  ${k}: ${JSON.stringify(v)},`);
-  return `export const metadata = {\n${lines.join("\n")}\n};\n\n${body.trim()}\n`;
+  return `export const metadata = {\n${lines.join("\n")}\n};\n\n${body.replace(/\r\n/g, "\n").trim()}\n`;
 }
 
 export const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
@@ -94,14 +106,24 @@ export async function readPost(slug: string): Promise<EditablePost | null> {
   }
 }
 
-export async function listPosts(): Promise<PostSummary[]> {
+/** `refresh` first fetches main from GitHub (a few seconds at most), so posts merged since show as published. */
+export async function listPosts({ refresh = false } = {}): Promise<PostSummary[]> {
+  if (refresh) await run("git", ["fetch", "--quiet", "origin", BASE], { cwd: ROOT, timeout: 8000 }).catch(() => {});
   const files = (await fs.readdir(POSTS_DIR).catch(() => [] as string[])).filter((f) => f.endsWith(".mdx"));
-  const states = await gitStates();
+  const [site, local, state] = await Promise.all([siteBlobs(), localBlobs(files.map((f) => path.join(POSTS_DIR, f))), readState()]);
   const posts = await Promise.all(
-    files.map(async (f) => {
+    files.map(async (f, i) => {
       const slug = f.replace(/\.mdx$/, "");
       const { meta } = parse(slug, await fs.readFile(path.join(POSTS_DIR, f), "utf8"));
-      return { slug, title: meta.title, date: meta.date, tag: meta.tag, draft: !!meta.draft, status: statusOf(!!meta.draft, states.get(f)) };
+      const onSite = site.get(f);
+      const mine = local[i];
+      const sent = state[slug];
+      let status: Status;
+      if (onSite && onSite === mine) status = meta.draft ? "draft" : "published";
+      else if (sent && sent.blob === mine) status = "review";
+      else if (onSite) status = "changed";
+      else status = meta.draft ? "draft" : "unpublished";
+      return { slug, title: meta.title, date: meta.date, tag: meta.tag, draft: !!meta.draft, status, onSite: !!onSite, reviewUrl: status === "review" ? sent?.url : undefined };
     }),
   );
   return posts.sort((a, b) => b.date.localeCompare(a.date));
@@ -150,14 +172,17 @@ export async function savePost(input: EditablePost & { previousSlug?: string }):
   if (prev) {
     assertSlug(prev);
     if (await exists(postFile(slug))) throw new AdminError(`A post with the slug "${slug}" already exists.`, 409);
-    if (await isTracked(postFile(prev))) throw new AdminError("This post is already on the site, so its URL cannot change. Keep the old slug.", 409);
+    if ((await siteBlobs()).has(`${prev}.mdx`)) throw new AdminError("This post is already on the site, so its URL cannot change. Keep the old slug.", 409);
   } else if (!input.previousSlug && (await exists(postFile(slug)))) {
     throw new AdminError(`A post with the slug "${slug}" already exists.`, 409);
   }
 
   await fs.mkdir(POSTS_DIR, { recursive: true });
   await fs.writeFile(postFile(slug), source, "utf8");
-  if (prev) await fs.rm(postFile(prev), { force: true });
+  if (prev) {
+    await fs.rm(postFile(prev), { force: true });
+    await forget(prev);
+  }
   return slug;
 }
 
@@ -177,80 +202,158 @@ export async function saveImage(file: File, slug: string): Promise<{ url: string
   return { url: `${IMG_URL}/${folder}/${name}` };
 }
 
-/** Local image files the post refers to, so publishing commits them with the post. */
+/** Local image files the post refers to, so publishing sends them with the post. */
 async function referencedImages(source: string): Promise<string[]> {
+  const publicDir = path.join(ROOT, "public");
   const urls = new Set([...source.matchAll(/["'(](\/assets\/img\/[^"')\s]+)/g)].map((m) => m[1]));
-  const files = [...urls].map((u) => path.join(ROOT, "public", decodeURI(u)));
-  const found = await Promise.all(files.map(async (f) => (f.startsWith(path.join(ROOT, "public")) && (await exists(f)) ? f : null)));
+  const files = [...urls].map((u) => path.join(publicDir, decodeURI(u)));
+  const found = await Promise.all(files.map(async (f) => (f.startsWith(publicDir + path.sep) && (await exists(f)) ? f : null)));
   return found.filter((f): f is string => !!f);
 }
 
 /* ---------- git ---------- */
 
-const git = async (...args: string[]) => (await run("git", args, { cwd: ROOT, maxBuffer: 8 * 1024 * 1024 })).stdout.trim();
+type GitError = { stderr?: string; message: string };
+const git = async (args: string[], env?: NodeJS.ProcessEnv) =>
+  (await run("git", args, { cwd: ROOT, env: env ?? process.env, maxBuffer: 16 * 1024 * 1024 })).stdout.trim();
+const errText = (e: unknown) => ((e as GitError).stderr || (e as GitError).message || "").trim();
 
-async function gitStates(): Promise<Map<string, string>> {
-  const out = await git("status", "--porcelain", "--untracked-files=all", "--", rel(POSTS_DIR)).catch(() => "");
+/** Blob ids of the posts as they are on the live site (the last fetched origin/main). */
+async function siteBlobs(): Promise<Map<string, string>> {
+  const out = await git(["ls-tree", `origin/${BASE}`, "--", `${rel(POSTS_DIR)}/`]).catch(() => "");
   const map = new Map<string, string>();
-  for (const line of out.split("\n").filter(Boolean)) map.set(path.basename(line.slice(3)), line.slice(0, 2));
+  for (const line of out.split("\n").filter(Boolean)) {
+    const [info, p] = line.split("\t");
+    map.set(path.posix.basename(p), info.split(" ")[2]);
+  }
   return map;
 }
 
-function statusOf(draft: boolean, code: string | undefined): Status {
-  if (code === "??" || code === "A ") return draft ? "draft" : "unpublished";
-  if (code) return "changed";
-  return draft ? "draft" : "published";
+/** Blob ids of local files, computed the way git would store them (line endings normalised). */
+async function localBlobs(files: string[]): Promise<string[]> {
+  if (!files.length) return [];
+  const out = await git(["hash-object", "--", ...files.map(rel)]).catch(() => "");
+  return out ? out.split("\n") : files.map(() => "");
 }
 
-async function isTracked(file: string) {
-  return git("ls-files", "--error-unmatch", "--", rel(file)).then(() => true, () => false);
+type Sent = { blob: string; branch: string; url: string; at: string };
+async function readState(): Promise<Record<string, Sent>> {
+  return JSON.parse(await fs.readFile(STATE_FILE, "utf8").catch(() => "{}"));
 }
-
-export type PublishResult = { slug: string; committed: boolean; pushed: boolean; branch: string; message: string; pushError?: string };
-
-/** Commits only the given paths (never other work in progress) and pushes the current branch. */
-async function commitAndPush(paths: string[], message: string, slug: string): Promise<PublishResult> {
-  const branch = await git("rev-parse", "--abbrev-ref", "HEAD");
-  const existing: string[] = [];
-  for (const p of paths) if ((await exists(p)) || (await isTracked(p))) existing.push(rel(p));
-  await git("add", "-A", "--", ...existing);
-  const staged = await git("diff", "--cached", "--name-only", "--", ...existing);
-  let committed = false;
-  if (staged) {
-    await git("commit", "-m", message, "--only", "--", ...existing);
-    committed = true;
+async function writeState(state: Record<string, Sent>) {
+  await fs.mkdir(path.dirname(STATE_FILE), { recursive: true });
+  await fs.writeFile(STATE_FILE, JSON.stringify(state, null, 2));
+}
+async function forget(slug: string) {
+  const state = await readState();
+  if (state[slug]) {
+    delete state[slug];
+    await writeState(state);
   }
+}
+
+/** https://github.com/<owner>/<repo> from the origin remote, for the pull-request link. */
+async function repoUrl(): Promise<string | null> {
+  const url = await git(["config", "--get", "remote.origin.url"]).catch(() => "");
+  const m = url.match(/github\.com[:/]([^/]+)\/(.+?)(?:\.git)?$/);
+  return m ? `https://github.com/${m[1]}/${m[2]}` : null;
+}
+
+export type PublishResult = {
+  slug: string;
+  /** live: pushed to main, Vercel deploys it · review: pushed to a branch, waiting for the owner · none: the site already matches */
+  mode: "live" | "review" | "none";
+  branch?: string;
+  reviewUrl?: string;
+  message: string;
+};
+
+async function fetchSite() {
   try {
-    const upstream = await git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}").catch(() => "");
-    if (upstream) await git("push");
-    else await git("push", "-u", "origin", "HEAD");
-    return { slug, committed, pushed: true, branch, message };
+    await git(["fetch", "--quiet", "origin", BASE]);
   } catch (e) {
-    const err = e as { stderr?: string; message: string };
-    return { slug, committed, pushed: false, branch, message, pushError: (err.stderr || err.message).trim() };
+    throw new AdminError(`Could not reach GitHub, so nothing was sent. Check the internet connection and try again.\n\n${errText(e)}`, 502);
   }
 }
 
-/** Saves the post as live (or as a draft, for unpublish), then commits and pushes it with its images. */
+/**
+ * Builds one commit on top of origin/main that adds/updates `files` and removes `removals`, and pushes it:
+ * to main if allowed, otherwise to blog/<slug> for review. The local checkout and branch are not touched.
+ */
+async function send(slug: string, message: string, files: string[], removals: string[] = []): Promise<PublishResult> {
+  await fetchSite();
+  const base = await git(["rev-parse", `origin/${BASE}`]);
+  const index = path.join(os.tmpdir(), `blog-admin-${process.pid}-${Date.now()}.index`);
+  const env = { ...process.env, GIT_INDEX_FILE: index };
+  let commit: string;
+  try {
+    await git(["read-tree", base], env);
+    for (const f of files) {
+      const blob = await git(["hash-object", "-w", "--", rel(f)]);
+      await git(["update-index", "--add", "--cacheinfo", `100644,${blob},${rel(f)}`], env);
+    }
+    for (const f of removals) await git(["update-index", "--force-remove", "--", rel(f)], env);
+    const tree = await git(["write-tree"], env);
+    if (tree === (await git(["rev-parse", `${base}^{tree}`]))) return { slug, mode: "none", message };
+    try {
+      commit = await git(["commit-tree", tree, "-p", base, "-m", message]);
+    } catch (e) {
+      if (/tell me who you are|user\.email|user\.name/i.test(errText(e)))
+        throw new AdminError('Git does not know your name and email yet. Run these two commands once, then try again:\n\ngit config --global user.name "Your Name"\ngit config --global user.email "you@example.com"', 400);
+      throw e;
+    }
+  } finally {
+    await fs.rm(index, { force: true });
+  }
+
+  try {
+    await git(["push", "--quiet", "origin", `${commit}:refs/heads/${BASE}`]);
+    await forget(slug);
+    return { slug, mode: "live", branch: BASE, message };
+  } catch (mainError) {
+    // Not allowed to push to main (protected branch): send it for review on its own branch instead.
+    const branch = `blog/${slug}`;
+    try {
+      await git(["push", "--quiet", "--force", "origin", `${commit}:refs/heads/${branch}`]);
+    } catch (e) {
+      throw new AdminError(`GitHub refused the post, so nothing was sent.\n\n${errText(e) || errText(mainError)}`, 502);
+    }
+    const repo = await repoUrl();
+    const reviewUrl = repo ? `${repo}/compare/${BASE}...${branch}?expand=1` : "";
+    const post = files.find((f) => f.endsWith(".mdx"));
+    if (post) {
+      const [blob] = await localBlobs([post]);
+      const state = await readState();
+      state[slug] = { blob, branch, url: reviewUrl, at: new Date().toISOString() };
+      await writeState(state);
+    }
+    return { slug, mode: "review", branch, reviewUrl, message };
+  }
+}
+
+/** Saves the post as ready (or as a draft, for unpublish), then sends it with its images. */
 export async function publishPost(input: EditablePost & { previousSlug?: string }, unpublish = false): Promise<PublishResult> {
   const post = { ...input, meta: { ...input.meta, draft: unpublish ? true : undefined } };
   const slug = await savePost(post);
   const file = postFile(slug);
   const source = await fs.readFile(file, "utf8");
-  const paths = [file, ...(await referencedImages(source))];
-  if (input.previousSlug && input.previousSlug !== slug) paths.push(postFile(input.previousSlug));
-  const verb = unpublish ? "Unpublish" : (await isTracked(file)) ? "Update" : "Publish";
-  return commitAndPush(paths, `Blog: ${verb.toLowerCase()} "${input.meta.title.trim()}"`, slug);
+  const verb = unpublish ? "unpublish" : (await siteBlobs()).has(`${slug}.mdx`) ? "update" : "publish";
+  return send(slug, `Blog: ${verb} "${input.meta.title.trim()}"`, [file, ...(await referencedImages(source))]);
 }
 
-/** Deletes the post. If it was ever committed, the removal is committed and pushed so it leaves the site too. */
+/** Deletes the post. If it is on the site, its removal is sent too (live, or for review). */
 export async function deletePost(slug: string): Promise<PublishResult | { slug: string; removedLocally: true }> {
   assertSlug(slug);
   const file = postFile(slug);
   if (!(await exists(file))) throw new AdminError("Post not found.", 404);
-  const tracked = await isTracked(file);
   const { meta } = parse(slug, await fs.readFile(file, "utf8"));
+  if (!(await siteBlobs()).has(`${slug}.mdx`)) {
+    await fs.rm(file);
+    await forget(slug);
+    return { slug, removedLocally: true };
+  }
+  const result = await send(slug, `Blog: delete "${meta.title}"`, [], [file]);
   await fs.rm(file);
-  if (!tracked) return { slug, removedLocally: true };
-  return commitAndPush([file], `Blog: delete "${meta.title}"`, slug);
+  await forget(slug);
+  return result;
 }

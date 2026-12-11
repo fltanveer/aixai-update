@@ -6,15 +6,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { EditablePost, PublishResult, Status } from "@/lib/admin/posts";
 import { slugify } from "@/lib/slug";
 
-type Props = { initial: EditablePost; isNew: boolean; status: Status; tags: string[] };
-type Notice = { kind: "ok" | "error" | "busy"; text: string; line?: number } | null;
+type Props = { initial: EditablePost; isNew: boolean; status: Status; onSite: boolean; reviewUrl?: string; tags: string[] };
+type Notice = { kind: "ok" | "error" | "busy"; text: string; line?: number; link?: { href: string; label: string } } | null;
 
 const STATUS_LABEL: Record<Status, string> = {
   published: "Published",
+  review: "In review",
   changed: "Unpublished changes",
   unpublished: "Not published",
   draft: "Draft",
 };
+const STATUS_DOT: Record<Status, string> = { published: "", review: "!bg-edge", changed: "!bg-acc", unpublished: "!bg-line", draft: "!bg-line" };
+
+const REVIEW_STEP = "One more step: on the GitHub page that opens, press “Create pull request”. The site owner then approves it and it goes live.";
 
 async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(url, { ...init, headers: { "X-Blog-Admin": "1", ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...init.headers } });
@@ -37,10 +41,13 @@ function prefixLines(v: string, s: number, e: number, prefix: (i: number) => str
   return { text: v.slice(0, ls) + out + v.slice(le), start: ls, end: ls + out.length };
 }
 
-export default function Editor({ initial, isNew, status: initialStatus, tags }: Props) {
+export default function Editor({ initial, isNew, status: initialStatus, onSite: initialOnSite, reviewUrl: initialReviewUrl, tags }: Props) {
   const router = useRouter();
   const [opened, setOpened] = useState<string | null>(isNew ? null : initial.slug);
   const [status, setStatus] = useState<Status>(initialStatus);
+  const [onSite, setOnSite] = useState(initialOnSite);
+  const [reviewUrl, setReviewUrl] = useState(initialReviewUrl);
+  const [saveKey, setSaveKey] = useState("Ctrl+S");
   const [slug, setSlug] = useState(initial.slug);
   const [slugTouched, setSlugTouched] = useState(!isNew);
   const [meta, setMeta] = useState(initial.meta);
@@ -52,8 +59,12 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
   const [previewReady, setPreviewReady] = useState(true);
   const ta = useRef<HTMLTextAreaElement>(null);
   const busy = notice?.kind === "busy";
-  const slugLocked = status === "published" || status === "changed";
-  const live = status === "published" || status === "changed";
+  const slugLocked = onSite;
+  const live = onSite;
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setSaveKey("⌘S");
+  }, []);
 
   const set = <K extends keyof typeof meta>(k: K, v: (typeof meta)[K]) => {
     setMeta((m) => ({ ...m, [k]: v }));
@@ -100,40 +111,46 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
     try {
       const { slug: saved } = await api<{ slug: string }>(`/admin/api/posts/${opened ?? "new"}`, { method: "PUT", body: payload("save") });
       afterWrite(saved);
-      if (status === "published") setStatus("changed");
-      setNotice({ kind: "ok", text: live ? "Saved on this computer. Publish to update the live post." : "Draft saved." });
+      if (onSite) setStatus("changed");
+      else if (!meta.draft) setStatus("unpublished");
+      setNotice({ kind: "ok", text: onSite ? "Saved on this computer. Press “Update live post” to send the change." : "Saved on this computer." });
       return true;
     } catch (e) {
       fail(e);
       return false;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, payload, status, live]);
+  }, [opened, payload, onSite, meta.draft]);
 
   async function publish(action: "publish" | "unpublish") {
     const title = meta.title.trim() || "this post";
     const question =
       action === "publish"
-        ? `${live ? "Update" : "Publish"} “${title}”?\n\nIt will be committed and pushed to GitHub, and Vercel will deploy it to the live site.`
-        : `Unpublish “${title}”?\n\nIt goes back to being a draft and is removed from the live site on the next deploy.`;
+        ? `${live ? "Update" : "Publish"} “${title}”?\n\nIt is sent to GitHub. If you can publish directly it goes live in a minute or two; otherwise it goes to the site owner for approval.`
+        : `Unpublish “${title}”?\n\nIt goes back to being a draft and leaves the live site (after approval, if your posts are reviewed).`;
     if (!window.confirm(question)) return;
-    setNotice({ kind: "busy", text: action === "publish" ? "Publishing…" : "Unpublishing…" });
+    setNotice({ kind: "busy", text: action === "publish" ? "Sending to GitHub…" : "Unpublishing…" });
     try {
       const r = await api<PublishResult>(`/admin/api/posts/${opened ?? "new"}`, { method: "PUT", body: payload(action) });
       afterWrite(r.slug);
       setMeta((m) => ({ ...m, draft: action === "unpublish" ? true : undefined }));
-      if (!r.pushed) {
-        setStatus(action === "publish" ? "published" : "draft");
-        setNotice({ kind: "error", text: `${r.committed ? "Committed" : "Nothing new to commit"}, but the push to GitHub failed, so the site has not changed. Fix the problem below and press ${action === "publish" ? "Publish" : "Unpublish"} again.\n\n${r.pushError}` });
+      if (r.mode === "review") {
+        setStatus("review");
+        setReviewUrl(r.reviewUrl);
+        setNotice({ kind: "ok", text: `Sent for review. ${REVIEW_STEP}`, link: r.reviewUrl ? { href: r.reviewUrl, label: "Open the pull request page ↗" } : undefined });
+        if (r.reviewUrl) window.open(r.reviewUrl, "_blank", "noopener");
         return;
       }
+      if (r.mode === "live") setOnSite(true);
       setStatus(action === "publish" ? "published" : "draft");
       setNotice({
         kind: "ok",
         text:
-          action === "publish"
-            ? `${r.committed ? "Published" : "Already up to date"}. Pushed to ${r.branch}; Vercel will deploy it in a minute or two.`
-            : `Unpublished. Pushed to ${r.branch}; it leaves the live site on the next deploy.`,
+          r.mode === "none"
+            ? "Nothing to send: the live site already has this version."
+            : action === "publish"
+              ? "Published. The live site updates in a minute or two."
+              : "Unpublished. It leaves the live site in a minute or two.",
       });
     } catch (e) {
       fail(e);
@@ -143,17 +160,18 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
   async function remove() {
     if (!opened) return router.push("/admin");
     const q = live
-      ? `Delete “${meta.title}”?\n\nThe post is removed from the live site too (the deletion is committed and pushed). Its images are kept.`
+      ? `Delete “${meta.title}”?\n\nIt is also removed from the live site (after approval, if your posts are reviewed). Its images are kept.`
       : `Delete “${meta.title}”? This cannot be undone.`;
     if (!window.confirm(q)) return;
     setNotice({ kind: "busy", text: "Deleting…" });
     try {
       const r = await api<PublishResult | { removedLocally: true }>(`/admin/api/posts/${opened}`, { method: "DELETE" });
-      if ("pushed" in r && !r.pushed) {
-        setNotice({ kind: "error", text: `Deleted and committed, but the push failed, so it is still on the live site.\n\n${r.pushError}` });
+      setDirty(false);
+      if ("mode" in r && r.mode === "review") {
+        setNotice({ kind: "ok", text: `Deleted here, and the removal was sent for review. ${REVIEW_STEP}`, link: r.reviewUrl ? { href: r.reviewUrl, label: "Open the pull request page ↗" } : undefined });
+        if (r.reviewUrl) window.open(r.reviewUrl, "_blank", "noopener");
         return;
       }
-      setDirty(false);
       router.push("/admin");
       router.refresh();
     } catch (e) {
@@ -369,9 +387,15 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
         <div className="space-y-5 lg:sticky lg:top-24">
           <div className="mod p-5">
             <p className="st">
-              <i className={status === "published" ? "" : status === "changed" ? "!bg-acc" : "!bg-line"} aria-hidden="true" />
+              <i className={STATUS_DOT[status]} aria-hidden="true" />
               {STATUS_LABEL[status]}
             </p>
+            {status === "review" && !notice && (
+              <p className="mt-2 text-sm text-muted">
+                Waiting for the site owner to approve it.{" "}
+                {reviewUrl && <a href={reviewUrl} target="_blank" rel="noreferrer" className="lnk">Pull request page ↗</a>}
+              </p>
+            )}
             {notice && (
               <p
                 role={notice.kind === "error" ? "alert" : "status"}
@@ -381,6 +405,9 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
                 {notice.line && (
                   <button className="lnk ml-1" onClick={() => goToLine(notice.line!)}>Show line {notice.line}</button>
                 )}
+                {notice.link && (
+                  <a href={notice.link.href} target="_blank" rel="noreferrer" className="lnk mt-2 block font-medium">{notice.link.label}</a>
+                )}
               </p>
             )}
             <div className="mt-4 grid gap-2">
@@ -388,7 +415,7 @@ export default function Editor({ initial, isNew, status: initialStatus, tags }: 
                 {live ? "Update live post" : "Publish"}
               </button>
               <button disabled={busy} onClick={save} className="btn btn-ln justify-center disabled:opacity-50">
-                {live ? "Save without publishing" : "Save draft"} <span className="id text-muted">⌘S</span>
+                {live ? "Save without publishing" : "Save draft"} <span className="id text-muted">{saveKey}</span>
               </button>
               {opened && (
                 <a href={`/blog/${opened}`} target="_blank" rel="noreferrer" className="btn justify-center text-muted hover:text-ink">

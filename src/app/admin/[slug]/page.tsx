@@ -14,6 +14,16 @@ export default async function EditPage({ params }: Props) {
     post = null;
   }
   if (!post) notFound();
-  const status = isNew ? "draft" : ((await listPosts()).find((p) => p.slug === slug)?.status ?? "draft");
-  return <Editor key={slug} initial={post} isNew={isNew} status={status} tags={await listTags()} />;
+  const summary = isNew ? undefined : (await listPosts()).find((p) => p.slug === slug);
+  return (
+    <Editor
+      key={slug}
+      initial={post}
+      isNew={isNew}
+      status={summary?.status ?? "draft"}
+      onSite={summary?.onSite ?? false}
+      reviewUrl={summary?.reviewUrl}
+      tags={await listTags()}
+    />
+  );
 }

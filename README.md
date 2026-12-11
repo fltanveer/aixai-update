@@ -50,21 +50,27 @@ Their drawings render on the server too, so they appear without JavaScript and t
 ### Writing and publishing in the browser
 
 ```bash
-npm run admin    # http://localhost:3000/admin
+npm run update   # get the latest site from GitHub (safe with unsent posts; backs up conflicting files)
+npm run admin    # http://127.0.0.1:3000/admin
 ```
 
-- **Posts** lists every post with its state: Draft, Not published, Published, or Unpublished changes.
+Writer's guide (for the client): [`docs/BLOG-GUIDE.md`](docs/BLOG-GUIDE.md), also as a PDF next to it.
+
+- **Posts** lists every post with its state: Draft, Not published, In review, Published, or Unpublished changes.
 - **New post / edit**: title, description, URL slug, date, topic, cover image, and a Markdown body with a formatting bar
-  (⌘B, ⌘I, ⌘K) and image upload (button, drag and drop, or paste). **Preview** shows the real post page.
-- **Save draft** (⌘S) writes `src/content/blog/<slug>.mdx` on this computer only. The body is checked as MDX on every save,
-  so a stray `<` or `{` is caught here and not on Vercel.
-- **Publish** removes `draft`, then commits only that post and the images it uses (`public/assets/img/blog/<slug>/`) and
-  pushes the current branch. Vercel deploys the push. **Unpublish** and **Delete** commit and push the same way.
-- The slug is fixed once a post is published, so links keep working.
+  (⌘/Ctrl B, I, K) and image upload (button, drag and drop, or paste). **Preview** shows the real post page.
+- **Save draft** (⌘/Ctrl S) writes `src/content/blog/<slug>.mdx` on this computer only. The body is checked as MDX on
+  every save, so a stray `<` or `{` is caught here and not on Vercel.
+- **Publish** builds one commit with the post and the images it uses (`public/assets/img/blog/<slug>/`) on top of
+  `origin/main`, in a temporary index, so the writer's checkout is never committed to. It pushes that commit to `main`
+  when allowed (Vercel deploys it). When `main` is protected, it pushes to `blog/<slug>` instead and opens GitHub's
+  "Create pull request" page; merging the PR publishes it. **Unpublish** and **Delete** work the same way.
+- The slug is fixed once a post is on `main`, so links keep working.
+- Local editor state (pending reviews, update backups) lives in `.blog-admin/`, which git ignores.
 
 The editor only exists under `npm run admin`, which binds to 127.0.0.1. It is a 404 under `npm run dev`, in production,
 and on Vercel; its API also requires a localhost `Host` and an `X-Blog-Admin` header. Code: `src/app/admin/`,
-`src/components/admin/Editor.tsx`, `src/lib/admin/`.
+`src/components/admin/Editor.tsx`, `src/lib/admin/`, `scripts/admin.mjs`, `scripts/update.mjs`.
 
 ### Writing by hand
 
