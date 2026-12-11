@@ -41,22 +41,44 @@ function prefixLines(v: string, s: number, e: number, prefix: (i: number) => str
   return { text: v.slice(0, ls) + out + v.slice(le), start: ls, end: ls + out.length };
 }
 
+/*
+ * When a new post is saved for the first time, the URL changes from /admin/new to /admin/<slug>, and the dev
+ * server then re-renders the page for that URL, which mounts a fresh editor. The editor's in-memory state
+ * (open tab, message, anything typed since) is handed over to that fresh instance so nothing is lost.
+ */
+type Snapshot = {
+  opened: string | null; status: Status; onSite: boolean; reviewUrl?: string; slug: string; slugTouched: boolean;
+  meta: EditablePost["meta"]; body: string; dirty: boolean; notice: Notice; tab: "write" | "preview";
+};
+// Registered at the first save; read by the new instance, which renders while the old one is still mounted.
+let handover: { slug: string; at: number; read: () => Snapshot } | null = null;
+
+const peekHandover = (slug: string): Snapshot | null =>
+  handover && handover.slug === slug && Date.now() - handover.at < 30_000 ? handover.read() : null;
+
 export default function Editor({ initial, isNew, status: initialStatus, onSite: initialOnSite, reviewUrl: initialReviewUrl, tags }: Props) {
   const router = useRouter();
-  const [opened, setOpened] = useState<string | null>(isNew ? null : initial.slug);
-  const [status, setStatus] = useState<Status>(initialStatus);
-  const [onSite, setOnSite] = useState(initialOnSite);
-  const [reviewUrl, setReviewUrl] = useState(initialReviewUrl);
+  const [carried] = useState(() => (isNew ? null : peekHandover(initial.slug)));
+  const [opened, setOpened] = useState<string | null>(carried ? carried.opened : isNew ? null : initial.slug);
+  const [status, setStatus] = useState<Status>(carried?.status ?? initialStatus);
+  const [onSite, setOnSite] = useState(carried?.onSite ?? initialOnSite);
+  const [reviewUrl, setReviewUrl] = useState(carried ? carried.reviewUrl : initialReviewUrl);
   const [saveKey, setSaveKey] = useState("Ctrl+S");
-  const [slug, setSlug] = useState(initial.slug);
-  const [slugTouched, setSlugTouched] = useState(!isNew);
-  const [meta, setMeta] = useState(initial.meta);
-  const [body, setBody] = useState(initial.body);
-  const [dirty, setDirty] = useState(false);
-  const [notice, setNotice] = useState<Notice>(null);
-  const [tab, setTab] = useState<"write" | "preview">("write");
+  const [slug, setSlug] = useState(carried?.slug ?? initial.slug);
+  const [slugTouched, setSlugTouched] = useState(carried?.slugTouched ?? !isNew);
+  const [meta, setMeta] = useState(carried?.meta ?? initial.meta);
+  const [body, setBody] = useState(carried?.body ?? initial.body);
+  const [dirty, setDirty] = useState(carried?.dirty ?? false);
+  const [notice, setNotice] = useState<Notice>(carried?.notice ?? null);
+  const [tab, setTab] = useState<"write" | "preview">(carried?.tab ?? "write");
   const [previewKey, setPreviewKey] = useState(0);
   const [previewReady, setPreviewReady] = useState(true);
+
+  const latest = useRef<Snapshot | null>(null);
+  latest.current = { opened, status, onSite, reviewUrl, slug, slugTouched, meta, body, dirty, notice, tab };
+  useEffect(() => {
+    if (carried) handover = null;
+  }, [carried]);
   const ta = useRef<HTMLTextAreaElement>(null);
   const busy = notice?.kind === "busy";
   const slugLocked = onSite;
@@ -83,6 +105,7 @@ export default function Editor({ initial, isNew, status: initialStatus, onSite: 
 
   const afterWrite = (saved: string) => {
     if (saved !== opened) {
+      if (!opened) handover = { slug: saved, at: Date.now(), read: () => latest.current! };
       setOpened(saved);
       window.history.replaceState(null, "", `/admin/${saved}`);
     }

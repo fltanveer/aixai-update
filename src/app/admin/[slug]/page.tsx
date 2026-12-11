@@ -17,7 +17,6 @@ export default async function EditPage({ params }: Props) {
   const summary = isNew ? undefined : (await listPosts()).find((p) => p.slug === slug);
   return (
     <Editor
-      key={slug}
       initial={post}
       isNew={isNew}
       status={summary?.status ?? "draft"}
