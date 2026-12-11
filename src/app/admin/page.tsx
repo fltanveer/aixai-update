@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/format";
 
 const STATUS: Record<Status, { label: string; dot: string; hint: string }> = {
   published: { label: "Published", dot: "!bg-ok", hint: "Live on the site" },
-  review: { label: "In review", dot: "!bg-edge", hint: "Sent. It goes live once the site owner approves it." },
+  review: { label: "In review", dot: "!bg-edge", hint: "Sent. It goes live once the site administrator approves it." },
   changed: { label: "Unpublished changes", dot: "!bg-acc", hint: "Edited since it was published. Publish again to update the site." },
   unpublished: { label: "Not published", dot: "!bg-line", hint: "Ready, but not sent. Publish to put it on the site." },
   draft: { label: "Draft", dot: "!bg-line", hint: "Only on this computer" },
@@ -55,7 +55,7 @@ export default async function AdminPage() {
 
       <p className="mt-6 max-w-[64ch] text-sm text-muted">
         Drafts stay on this computer. Publish sends the post and its images to GitHub. If you can publish directly, the site
-        updates a minute or two later; otherwise the post goes to the site owner for review and goes live once they approve it.
+        updates a minute or two later; otherwise the post goes to the site administrator for review and goes live once they approve it.
       </p>
     </>
   );

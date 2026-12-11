@@ -18,7 +18,7 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 const STATUS_DOT: Record<Status, string> = { published: "", review: "!bg-edge", changed: "!bg-acc", unpublished: "!bg-line", draft: "!bg-line" };
 
-const REVIEW_STEP = "One more step: on the GitHub page that opens, press “Create pull request”. The site owner then approves it and it goes live.";
+const REVIEW_STEP = "One more step: on the GitHub page that opens, press “Create pull request”. The site administrator then approves it and it goes live.";
 
 async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(url, { ...init, headers: { "X-Blog-Admin": "1", ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...init.headers } });
@@ -149,7 +149,7 @@ export default function Editor({ initial, isNew, status: initialStatus, onSite: 
     const title = meta.title.trim() || "this post";
     const question =
       action === "publish"
-        ? `${live ? "Update" : "Publish"} “${title}”?\n\nIt is sent to GitHub. If you can publish directly it goes live in a minute or two; otherwise it goes to the site owner for approval.`
+        ? `${live ? "Update" : "Publish"} “${title}”?\n\nIt is sent to GitHub. If you can publish directly it goes live in a minute or two; otherwise it goes to the site administrator for approval.`
         : `Unpublish “${title}”?\n\nIt goes back to being a draft and leaves the live site (after approval, if your posts are reviewed).`;
     if (!window.confirm(question)) return;
     setNotice({ kind: "busy", text: action === "publish" ? "Sending to GitHub…" : "Unpublishing…" });
@@ -415,7 +415,7 @@ export default function Editor({ initial, isNew, status: initialStatus, onSite: 
             </p>
             {status === "review" && !notice && (
               <p className="mt-2 text-sm text-muted">
-                Waiting for the site owner to approve it.{" "}
+                Waiting for the site administrator to approve it.{" "}
                 {reviewUrl && <a href={reviewUrl} target="_blank" rel="noreferrer" className="lnk">Pull request page ↗</a>}
               </p>
             )}
