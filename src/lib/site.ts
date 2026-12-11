@@ -20,6 +20,7 @@ export const NAV: NavItem[] = [
   { href: "/framework", label: "Framework" },
   { href: "/domains", label: "Domains" },
   { href: "/examples", label: "Examples" },
+  { href: "/connect", label: "SenTekse Connect" },
 ];
 
 export const INTAKE: NavItem = { href: "/examples#method", label: "Intake" };
@@ -45,5 +46,10 @@ export const PAGES = {
     title: "Pay for what you need",
     description:
       "The business and operational infrastructure (AI IT / AI OT) is sized from an intake process. Ten answers are enough to estimate and cost a build.",
+  },
+  "/connect": {
+    title: "SenTekse Connect",
+    description:
+      "In the framework, single-pair Ethernet is at L0, the media layer, and G2, the power layer. Connect is the standards-compliant physical-layer component family it is built from — cable, patch panels and couplers, and patch cords — for point-to-point links and multidrop segments alike. The cabling components are in development.",
   },
 } as const;

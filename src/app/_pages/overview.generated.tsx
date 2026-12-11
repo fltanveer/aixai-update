@@ -7,15 +7,18 @@ export default function OverviewContent() {
   return (
     <>
     <section className="mx-auto grid max-w-page gap-10 px-5 pb-16 pt-14 md:px-8 md:pt-20 lg:grid-cols-12 lg:gap-8" aria-labelledby="ov-h">
-      <div className="lg:col-span-5 lg:pt-6">
+      <div className="lg:col-span-6 lg:pt-6">
         <p className="mod-t">Edge AI Infrastructure</p>
         <h1 id="ov-h" className="d h1 mt-4">
           Autonomous Infrastructure{" "}
           <span className="text-edge">×</span>
           {" "}Artificial Intelligence
         </h1>
-        <p className="mt-6 max-w-[52ch] text-lg font-medium text-muted md:text-xl md:leading-[1.6]">
+        <p className="mt-6 max-w-[52ch] text-xl font-medium text-muted md:text-2xl md:leading-[1.5]">
           AI capabilities and efficiencies are tied directly to computational resources. That relationship preempted ownership. Servers, the power, cooling and space to house them, and the operational support to keep them running relegated AI to cloud services and endless subscriptions.
+        </p>
+        <p className="mt-5 max-w-[52ch] text-xl font-medium text-muted md:text-2xl md:leading-[1.5]">
+          That constraint has lifted. Ownership is now in reach for the first time: inference accelerators are purpose-built and inexpensive, and the models have been compressed to run on them. Sized from what a business actually does, the workloads that run the business and the operational intelligence that runs the facility together come to a few servers in one room, on commercial and manufacturing premises. AIxAIoT specifies the standards-based infrastructure they run on, including turnkey edge data centers.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/examples" className="btn btn-acc">Pay for what you need</Link>
@@ -25,16 +28,63 @@ export default function OverviewContent() {
       </div>
       <PremisesFigure />
     </section>
-    <section className="signal-line border-t border-line py-16 md:py-20" aria-label="Edge AI Infrastructure">
-      <p className="d mx-auto max-w-page px-5 text-2xl leading-snug md:px-8 md:text-[32px] md:leading-[1.3]">
-        That constraint has lifted. Ownership is now in reach for the first time: inference accelerators are purpose-built and inexpensive, and the models have been compressed to run on them. Sized from what a business actually does, the workloads that run the business and the operational intelligence that runs the facility together come to a few servers in one room, on commercial and manufacturing premises. AIxAIoT specifies the standards-based infrastructure they run on, including turnkey edge data centers.
-      </p>
-    </section>
-    <section className="border-t border-line bg-surface py-20 md:py-28" aria-labelledby="sh-h">
+    <section className="signal-line border-t border-line bg-surface py-20 md:py-28" aria-labelledby="sh-h">
       <div className="mx-auto grid max-w-page gap-10 px-5 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="sh-h" className="d h2">Get off their cloud</h2>
           <p className="mt-5 text-lg">Today, AI is subscribed, not owned. That is no longer where the economics or the risks point.</p>
+          <figure className="mt-8">
+            <svg id="ai-loop" viewBox="0 0 320 360" className="w-full max-w-[380px]" role="img" aria-labelledby="loop-t">
+              <title id="loop-t">Closed-loop operation: AI supports both loops on one on-premises server.</title>
+              <rect x="6" y="24" width="308" height="330" rx="20" fill="none" stroke="#D6D3C7" strokeWidth="1" strokeDasharray="3 5" />
+              <rect x="18" y="12" width="124" height="24" rx="12" fill="#FFFFFE" stroke="#A3A094" strokeWidth="1" />
+              <text x="80" y="28.4" textAnchor="middle" className="svt" style={{ fill: "#5D5B52" }}>on premises</text>
+              <rect x="40" y="54" width="240" height="58" rx="14" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" />
+              <g transform="translate(58 78)">
+                <rect x="0" y="1" width="11" height="8" rx="1.5" fill="#3A5A9C" />
+                <path d="M2.4 1V-1.1A3.1 3.1 0 0 1 8.6-1.1V1" fill="none" stroke="#3A5A9C" strokeWidth="1.5" />
+              </g>
+              <text x="84" y="79" className="svb" fill="#17160F">AI IT</text>
+              <text x="84" y="97" className="svt">runs the business</text>
+              <path d="M146 114L146 146" fill="none" stroke="#17160F" strokeWidth="1.1" />
+              <polygon points="146,152 142.5,144 149.5,144" fill="#17160F" />
+              <text x="138" y="137" textAnchor="end" className="svt">ask</text>
+              <path d="M174 150L174 118" fill="none" stroke="#17160F" strokeWidth="1.1" />
+              <polygon points="174,112 170.5,120 177.5,120" fill="#17160F" />
+              <text x="182" y="137" className="svt">answer</text>
+              <circle cx="160" cy="196" r="44" fill="#FFFBEA" stroke="#17160F" strokeWidth="1.4" />
+              <text x="160" y="204" textAnchor="middle" className="svb" style={{ fontSize: "24px" }} fill="#17160F">AI</text>
+              <path d="M146 242L146 274" fill="none" stroke="#17160F" strokeWidth="1.1" />
+              <polygon points="146,280 142.5,272 149.5,272" fill="#17160F" />
+              <text x="138" y="265" textAnchor="end" className="svt">act</text>
+              <path d="M174 278L174 246" fill="none" stroke="#17160F" strokeWidth="1.1" />
+              <polygon points="174,240 170.5,248 177.5,248" fill="#17160F" />
+              <text x="182" y="265" className="svt">sense</text>
+              <rect x="40" y="280" width="240" height="58" rx="14" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" />
+              <g transform="translate(58 298)">
+                <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" className="sv" />
+                <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" className="sv" />
+                <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" className="sv" />
+                <rect x="9" y="9" width="4.5" height="4.5" rx="1" className="sv" />
+              </g>
+              <text x="84" y="305" className="svb" fill="#17160F">AI OT</text>
+              <text x="84" y="323" className="svt">sensors and actuators</text>
+              <g transform="translate(190 301)">
+                <circle cx="8" cy="8" r="5" className="sv" />
+              </g>
+              <g transform="translate(212 301)">
+                <circle cx="8" cy="8" r="5.5" className="sv" />
+                <path d="M8 3v10M3 8h10" className="sv" />
+              </g>
+              <g transform="translate(234 301)">
+                <path d="M3 4h10L8 12z" className="sv" />
+              </g>
+              <g transform="translate(256 301)">
+                <rect x="3" y="4" width="10" height="8" rx="1" className="sv" />
+              </g>
+            </svg>
+            <figcaption className="mt-3 text-sm text-muted">Autonomous is closed-loop operation, not independence. AI supports both loops, and the intelligence is measurable as outcomes.</figcaption>
+          </figure>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
           <article className="mod p-5">
@@ -112,8 +162,14 @@ export default function OverviewContent() {
                 <animate attributeName="ry" values="0;0;9;9" keyTimes="0;0.94;0.999;1" dur="4s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;0.94;0.999;1" dur="4s" repeatCount="indefinite" />
               </ellipse>
+              <g>
+                <text x="42" y="98" textAnchor="end" className="svt" style={{ fill: "#5D5B52" }}>sense</text>
+                <text x="219" y="186" className="svt" style={{ fill: "#5D5B52" }}>act</text>
+              </g>
             </svg>
             <p className="d mt-3 text-2xl">round-trip delays</p>
+            <p className="mt-2 text-sm text-muted">the round trip is typically 22 ms whether you send one token or ten thousand</p>
+            <p className="mt-1 text-sm text-muted">one in a hundred is slower than 825 ms, with no referenceable bound</p>
           </article>
           <article className="mod border-ink bg-[#FFFBEA] p-5">
             <p className="d inline-flex items-center gap-2 rounded-full border border-acc bg-acc px-3.5 py-1.5 text-[17px] leading-none text-ink">
@@ -121,7 +177,7 @@ export default function OverviewContent() {
               owned
             </p>
             <svg id="rt-own" viewBox="0 0 320 232" className="mt-3 w-full" role="img" aria-labelledby="rt2">
-              <title id="rt2">The decision closes inside one room: milliseconds.</title>
+              <title id="rt2">The decision closes inside one room: no round trip.</title>
               <polygon points="271.8,170.0 274.6,172.1 276.4,174.6 277.0,177.2 276.4,179.8 274.6,182.3 271.8,184.4 213.6,218.0 210.0,219.6 205.7,220.6 201.1,221.0 196.6,220.6 192.3,219.6 188.7,218.0 47.3,136.4 44.5,134.3 42.8,131.8 42.2,129.2 42.8,126.6 44.5,124.1 47.3,122.0 105.5,88.4 109.2,86.8 113.4,85.8 118.0,85.4 122.6,85.8 126.8,86.8 130.5,88.4" fill="#E9E7DF" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
               <line x1="42.2" y1="122.0" x2="42.2" y2="129.2" stroke="#17160F" strokeWidth="1" />
               <line x1="277.0" y1="170.0" x2="277.0" y2="177.2" stroke="#17160F" strokeWidth="1" />
@@ -148,53 +204,58 @@ export default function OverviewContent() {
               <polygon points="274.3,161.4 271.8,162.8 271.8,136.4 274.3,135.0" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
               <polygon points="44.8,113.4 47.3,114.8 47.3,88.4 44.8,87.0" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
               <polygon points="47.3,88.4 105.5,54.8 109.2,53.2 113.4,52.2 118.0,51.8 122.6,52.2 126.8,53.2 130.5,54.8 271.8,136.4 274.3,135.0 133.0,53.4 128.6,51.4 123.5,50.2 118.0,49.8 112.5,50.2 107.4,51.4 103.0,53.4 44.8,87.0" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
-              <path d="M57.7 96.3 L57.7 108.8 L77.5 120.2 L106.6 103.4" fill="none" stroke="#F2C200" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M128.4 104.0 L221.9 158.0 L201.1 170.0" fill="none" stroke="#F2C200" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              <path id="rt-own-path" d="M57.7 96.3 L57.7 108.8 L77.5 120.2 L106.6 103.4 L128.4 104.0 L221.9 158.0 L201.1 170.0" fill="none" stroke="none" />
+              <path d="M57.7 96.3 L57.7 108.8 L77.5 120.2 L106.6 103.4 L148.2 127.4" fill="none" stroke="#F2C200" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M170.0 128.0 L189.5 139.3" fill="none" stroke="#F2C200" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path id="rt-own-path" d="M57.7 96.3 L57.7 108.8 L77.5 120.2 L106.6 103.4 L148.2 127.4 L170.0 128.0 L189.5 139.3" fill="none" stroke="none" />
               <circle cx="57.7" cy="93.9" r="6" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
               <circle r="3.4" fill="#C99A00">
-                <animateMotion dur="1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.36;.44;1" keyTimes="0;.3;.48;.86">
+                <animateMotion dur="1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.724;.859;1" keyTimes="0;.3;.48;.56">
                   <mpath href="#rt-own-path" />
                 </animateMotion>
-                <animate attributeName="opacity" values="1;1;0;0;1;1;0;0" keyTimes="0;.3;.31;.47;.48;.86;.87;1" dur="1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="1;1;0;0;1;1;0;0" keyTimes="0;.3;.31;.47;.48;.56;.57;1" dur="1s" repeatCount="indefinite" />
               </circle>
-              <polygon points="98.3,98.6 118.0,110.0 118.0,68.0 98.3,56.6" fill="#3A5A9C" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
-              <polygon points="137.7,98.6 118.0,110.0 118.0,68.0 137.7,56.6" fill="#6A8BCB" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
-              <polygon points="118.0,45.2 137.7,56.6 118.0,68.0 98.3,56.6" fill="#5577BC" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
-              <line x1="98.3" y1="56.6" x2="118.0" y2="68.0" stroke="#F2C200" strokeWidth="3" strokeLinecap="round" />
-              <polygon points="118.0,45.2 137.7,56.6 118.0,68.0 98.3,56.6" fill="#F2C200" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" opacity="0">
+              <polygon points="139.9,122.6 159.6,134.0 159.6,92.0 139.9,80.6" fill="#3A5A9C" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
+              <polygon points="179.3,122.6 159.6,134.0 159.6,92.0 179.3,80.6" fill="#6A8BCB" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
+              <polygon points="159.6,69.2 179.3,80.6 159.6,92.0 139.9,80.6" fill="#5577BC" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
+              <line x1="139.9" y1="80.6" x2="159.6" y2="92.0" stroke="#F2C200" strokeWidth="3" strokeLinecap="round" />
+              <polygon points="159.6,69.2 179.3,80.6 159.6,92.0 139.9,80.6" fill="#F2C200" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" opacity="0">
                 <animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.3;.36;.48;1" dur="1s" repeatCount="indefinite" />
               </polygon>
               <polygon points="167.9,174.8 192.8,189.2 192.8,168.8 167.9,154.4" fill="#E3E1D8" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
               <polygon points="213.6,177.2 192.8,189.2 192.8,168.8 213.6,156.8" fill="#FFFFFE" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
               <polygon points="188.7,142.4 213.6,156.8 192.8,168.8 167.9,154.4" fill="#F2F1EC" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" />
               <polygon points="188.7,142.4 213.6,156.8 192.8,168.8 167.9,154.4" fill="#F2C200" stroke="#17160F" strokeWidth="0.9" strokeLinejoin="round" opacity="0">
-                <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.86;0.900;0.999;1" dur="1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.56;0.60;0.72;1" dur="1s" repeatCount="indefinite" />
               </polygon>
               <ellipse cx="190.7" cy="155.6" rx="0" ry="0" fill="none" stroke="#C99A00" strokeWidth="1.3" opacity="0">
-                <animate attributeName="rx" values="0;0;18;18" keyTimes="0;0.86;0.980;1" dur="1s" repeatCount="indefinite" />
-                <animate attributeName="ry" values="0;0;9;9" keyTimes="0;0.86;0.980;1" dur="1s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;0.86;0.980;1" dur="1s" repeatCount="indefinite" />
+                <animate attributeName="rx" values="0;0;18;18" keyTimes="0;0.56;0.70;1" dur="1s" repeatCount="indefinite" />
+                <animate attributeName="ry" values="0;0;9;9" keyTimes="0;0.56;0.70;1" dur="1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;0.56;0.70;1" dur="1s" repeatCount="indefinite" />
               </ellipse>
-              <path d="M138.7 56.6L155.7 38.6H159.7" fill="none" stroke="#17160F" strokeWidth="1" />
-              <circle cx="138.7" cy="56.6" r="2" fill="#17160F" />
-              <rect x="159.7" y="26.6" width="82.0" height="24" rx="12" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" />
-              <circle cx="173.7" cy="38.6" r="3.2" fill="#F2C200" />
-              <text x="207.7" y="42.8" textAnchor="middle" className="svt" style={{ fill: "#17160F" }}>AI node</text>
+              <path d="M180.3 80.6L197.3 62.6H201.3" fill="none" stroke="#17160F" strokeWidth="1" />
+              <circle cx="180.3" cy="80.6" r="2" fill="#17160F" />
+              <rect x="201.3" y="50.6" width="82.0" height="24" rx="12" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" />
+              <circle cx="215.3" cy="62.6" r="3.2" fill="#F2C200" />
+              <text x="249.3" y="66.8" textAnchor="middle" className="svt" style={{ fill: "#17160F" }}>AI node</text>
+              <g data-rev="1.74">
+                <text x="42" y="98" textAnchor="end" className="svt" style={{ fill: "#5D5B52" }}>sense</text>
+                <text x="219" y="186" className="svt" style={{ fill: "#5D5B52" }}>act</text>
+              </g>
             </svg>
-            <p className="d mt-3 text-2xl">milliseconds</p>
+            <p className="d mt-3 text-2xl">no round trip to cloud</p>
+            <p className="mt-2 text-sm text-muted">the records are already on the server</p>
           </article>
           <div className="space-y-4 text-muted sm:col-span-2 sm:grid sm:grid-cols-2 sm:gap-8 sm:space-y-0">
             <p>
               Inference silicon is purpose-built and cheap enough that utilization is no longer the gate to ownership. A few servers with current accelerators, in one room, on one power and cooling plant, can now carry both the transactional processing the business runs and the operation of the facility around it. These workloads are bounded and repetitive, at a scale set by what a business generates in a day. Hyperscale was never sized for this work.
             </p>
             <p>
-              Ownership bounds latency and ensures availability. Moves, adds and changes are not linked to subscriptions. On-site control decisions resolve in milliseconds, not round-trip delays.{" "}
+              Ownership precludes cloud latency and bounds what remains. OT ensures availability by design. Moves, adds and changes are not linked to subscriptions. On-site control decisions resolve in milliseconds, not cloud round-trip delays.{" "}
               <span className="st text-ink">
                 <i></i>
                 Operations continue when the internet goes down.
               </span>
-              {" "}And the data is on a machine the business owns, in a room it controls, on a network it operates.
+              {" "}And the data is on a machine the business owns, in a room it controls, on a network it secures.
             </p>
           </div>
         </div>
@@ -290,7 +351,7 @@ export default function OverviewContent() {
             <b className="font-medium text-ink">Why it matters</b>
             {" "}— the AI OT column is the set of facility domains that support the work: electrical, mechanical, security and fire in{" "}
             <span className="id text-ink">ANSI/TIA-942</span>
-            {" "}terms, plus the process equipment itself in manufacturing, cultivation and other operational settings. Some of it supports the business workloads directly; the rest runs the operation. Timing is bounded, failure behaviour is defined, and the consequence of an output is physical.
+            {" "}terms, plus the process equipment itself in manufacturing, cultivation and other operational settings. Some of it supports the business workloads directly; the rest runs the operation. Timing is bounded, failure behavior is defined, and the consequence of an output is physical.
           </p>
           <p>
             <b className="font-medium text-ink">And it extends</b>
@@ -300,7 +361,7 @@ export default function OverviewContent() {
         <p className="d mt-12 max-w-4xl text-2xl leading-snug md:text-3xl">
           The domains are independent. Commonality in infrastructure is an economic choice.{" "}
           <span className="text-muted">
-            The servers can be sized to run business and operations together — one set of accelerators, one storage tier and one maintenance regime rather than two.
+            The servers can be sized to run business and operations together — one set of accelerators, one storage tier and one maintenance regime, not two.
           </span>
         </p>
       </div>
@@ -333,7 +394,7 @@ export default function OverviewContent() {
           </li>
         </ul>
         <h2 id="tg-h" className="d h1 lg:col-span-12">
-          These are workloads the infrastructure runs to operate itself.{" "}
+          These are workloads run on the infrastructure to operate it.{" "}
           <span className="text-acc">AI as architecture, not as tenant.</span>
         </h2>
       </div>

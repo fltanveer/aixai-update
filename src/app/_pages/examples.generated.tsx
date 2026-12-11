@@ -230,7 +230,7 @@ export default function ExamplesContent() {
               </svg>
               <p className="mt-4">
                 a single accelerator carries an entire office at full speed;{" "}
-                <span className="text-muted">the node is specified with two, for redundancy and headroom rather than throughput.</span>
+                <span className="text-muted">the node is specified with two, for redundancy and headroom, not throughput.</span>
               </p>
             </article>
             <article className="mod p-6">
@@ -458,7 +458,7 @@ export default function ExamplesContent() {
                 </rect>
               </svg>
               <p className="mt-4">
-                because a node runs so far below capacity, one serves several offices rather than one.{" "}
+                because a node runs so far below capacity, one serves several offices.{" "}
                 <b className="font-medium">A sizing outcome, not a product decision.</b>
               </p>
             </article>
@@ -473,9 +473,189 @@ export default function ExamplesContent() {
           <h2 id="cb-h" className="d h2 mt-3">A complete data center in one rack</h2>
           <p className="mt-5 text-muted">
             <span className="id text-ink">ANSI/TIA-942</span>
-            {" "}rates a facility across four domains — electrical, mechanical, telecommunications and architectural — and defines the spaces that carry it. At this scale the standard does not ask for a raised-floor data hall. It asks for the same spaces, instantiated in one locked cabinet.
+            {" "}rates a facility across four domains — electrical, mechanical, telecommunications and architectural — and defines the spaces that carry it. At this scale the standard does not require a raised-floor data hall. It requires the same spaces, instantiated in one locked cabinet.
           </p>
-          <Image src="/assets/img/cabinet-render.webp" className="mt-8 w-full max-w-md mix-blend-multiply" alt="A compact locked 12U cabinet with a glass door, a patch panel, a switch, a server and a UPS inside" width={1600} height={1200} />
+          <figure className="mod relative mt-8 p-4 sm:p-5">
+            <input className="fx-in" type="checkbox" id="fx-hvac" aria-label="Hide the HVAC layer" />
+            {" "}
+            <input className="fx-in" type="checkbox" id="fx-temp" aria-label="Hide the temperature layer" />
+            {" "}
+            <input className="fx-in" type="checkbox" id="fx-sens" aria-label="Hide the sensor readings" />
+            <svg viewBox="0 0 680 656" className="fx-svg block w-full" role="img" aria-labelledby="fi-t">
+              <title id="fi-t">
+                The equipment room drawn as an isometric: a 12U cabinet on the center line of a 2.4 by 3.0 by 2.7 meter room, with 1.2 meters of clearance in front of its intake face and 0.9 meters behind, fabric sensors at three heights 50 millimeters in front of the face, and a door in the front wall. Two layers can be switched on. The HVAC layer adds a side-wall unit, a ceiling supply over the front clearance and a return over the rear. The temperature layer adds the modeled air-temperature field on a vertical cut through the cabinet center, which shows cool supply air falling at the front and a hot exhaust plume rising behind the cabinet to the return.
+              </title>
+              <text x="20" y="26" className="svm" fill="#5D5B52">edge data center · retail business application — isometric</text>
+              <polygon points="206.0,232.0 330.7,304.0 174.8,394.0 50.1,322.0" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.2" strokeLinejoin="round" />
+              <polygon points="112.5,286.0 237.2,358.0 174.8,394.0 50.1,322.0" fill="#FFFBEA" stroke="none" strokeWidth="1.0" strokeLinejoin="round" />
+              <line x1="237.2" y1="250.0" x2="81.3" y2="340.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="268.4" y1="268.0" x2="112.5" y2="358.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="299.5" y1="286.0" x2="143.6" y2="376.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="174.8" y1="250.0" x2="299.5" y2="322.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="143.6" y1="268.0" x2="268.4" y2="340.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="112.5" y1="286.0" x2="237.2" y2="358.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <line x1="81.3" y1="304.0" x2="206.0" y2="376.0" stroke="#ECEAE2" strokeWidth="1.0" />
+              <polygon points="206.0,232.0 330.7,304.0 174.8,394.0 50.1,322.0" fill="none" stroke="#17160F" strokeWidth="1.2" strokeLinejoin="round" />
+              <polygon points="206.0,232.0 330.7,304.0 330.7,142.0 206.0,70.0" fill="#F2F1EC" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <polygon points="206.0,232.0 50.1,322.0 50.1,160.0 206.0,70.0" fill="#E9E7DF" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <g className="fx-lay fx-temp">
+                <image width="258" height="232" opacity=".93" transform="matrix(0.6042 -0.3488 0.0000 0.6983 112.5 196.0)" href="data:image/png;base64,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" />
+                <polygon points="112.5,196.0 268.4,106.0 268.4,268.0 112.5,358.0" fill="none" stroke="#A3A094" strokeWidth="1.0" strokeLinejoin="round" />
+                <rect x="340.00" y="452" width="4.40" height="11" fill="#333c98" />
+                <rect x="344.00" y="452" width="4.40" height="11" fill="#37499e" />
+                <rect x="348.00" y="452" width="4.40" height="11" fill="#3b56a4" />
+                <rect x="352.00" y="452" width="4.40" height="11" fill="#3f62ab" />
+                <rect x="356.00" y="452" width="4.40" height="11" fill="#436fb1" />
+                <rect x="360.00" y="452" width="4.40" height="11" fill="#4a7bb7" />
+                <rect x="364.00" y="452" width="4.40" height="11" fill="#5386bd" />
+                <rect x="368.00" y="452" width="4.40" height="11" fill="#5c91c2" />
+                <rect x="372.00" y="452" width="4.40" height="11" fill="#669cc8" />
+                <rect x="376.00" y="452" width="4.40" height="11" fill="#6fa7ce" />
+                <rect x="380.00" y="452" width="4.40" height="11" fill="#7ab1d3" />
+                <rect x="384.00" y="452" width="4.40" height="11" fill="#84bad8" />
+                <rect x="388.00" y="452" width="4.40" height="11" fill="#90c3dd" />
+                <rect x="392.00" y="452" width="4.40" height="11" fill="#9acce2" />
+                <rect x="396.00" y="452" width="4.40" height="11" fill="#a6d5e7" />
+                <rect x="400.00" y="452" width="4.40" height="11" fill="#b0dcea" />
+                <rect x="404.00" y="452" width="4.40" height="11" fill="#bbe1ee" />
+                <rect x="408.00" y="452" width="4.40" height="11" fill="#c6e6f0" />
+                <rect x="412.00" y="452" width="4.40" height="11" fill="#d0ebf4" />
+                <rect x="416.00" y="452" width="4.40" height="11" fill="#dbf0f6" />
+                <rect x="420.00" y="452" width="4.40" height="11" fill="#e3f4f2" />
+                <rect x="424.00" y="452" width="4.40" height="11" fill="#e9f7e7" />
+                <rect x="428.00" y="452" width="4.40" height="11" fill="#f0f9dc" />
+                <rect x="432.00" y="452" width="4.40" height="11" fill="#f6fbd0" />
+                <rect x="436.00" y="452" width="4.40" height="11" fill="#fcfec5" />
+                <rect x="440.00" y="452" width="4.40" height="11" fill="#fffcba" />
+                <rect x="444.00" y="452" width="4.40" height="11" fill="#fff6b1" />
+                <rect x="448.00" y="452" width="4.40" height="11" fill="#fef0a8" />
+                <rect x="452.00" y="452" width="4.40" height="11" fill="#fee99e" />
+                <rect x="456.00" y="452" width="4.40" height="11" fill="#fee395" />
+                <rect x="460.00" y="452" width="4.40" height="11" fill="#fedb8b" />
+                <rect x="464.00" y="452" width="4.40" height="11" fill="#fed182" />
+                <rect x="468.00" y="452" width="4.40" height="11" fill="#fec778" />
+                <rect x="472.00" y="452" width="4.40" height="11" fill="#fdbd6f" />
+                <rect x="476.00" y="452" width="4.40" height="11" fill="#fdb366" />
+                <rect x="480.00" y="452" width="4.40" height="11" fill="#fca85e" />
+                <rect x="484.00" y="452" width="4.40" height="11" fill="#fa9a58" />
+                <rect x="488.00" y="452" width="4.40" height="11" fill="#f88e52" />
+                <rect x="492.00" y="452" width="4.40" height="11" fill="#f7804c" />
+                <rect x="496.00" y="452" width="4.40" height="11" fill="#f57346" />
+                <rect x="500.00" y="452" width="4.40" height="11" fill="#f16740" />
+                <rect x="504.00" y="452" width="4.40" height="11" fill="#eb5b3b" />
+                <rect x="508.00" y="452" width="4.40" height="11" fill="#e64e35" />
+                <rect x="512.00" y="452" width="4.40" height="11" fill="#e0422f" />
+                <rect x="516.00" y="452" width="4.40" height="11" fill="#da362a" />
+                <rect x="520.00" y="452" width="4.40" height="11" fill="#d22b27" />
+                <rect x="524.00" y="452" width="4.40" height="11" fill="#c82227" />
+                <rect x="528.00" y="452" width="4.40" height="11" fill="#be1826" />
+                <rect x="532.00" y="452" width="4.40" height="11" fill="#b40e26" />
+                <rect x="536.00" y="452" width="4.40" height="11" fill="#aa0526" />
+                <rect x="340" y="452" width="200" height="11" rx="2" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+                <line x1="340" y1="463" x2="340" y2="468" stroke="#A3A094" strokeWidth="1" />
+                <text x="340" y="480" textAnchor="start" className="svt">18</text>
+                <line x1="440" y1="463" x2="440" y2="468" stroke="#A3A094" strokeWidth="1" />
+                <text x="440" y="480" textAnchor="middle" className="svt">26</text>
+                <line x1="540" y1="463" x2="540" y2="468" stroke="#A3A094" strokeWidth="1" />
+                <text x="540" y="480" textAnchor="end" className="svt">34</text>
+                <text x="340" y="502" className="svt">air temperature °C, on the center line</text>
+                <text x="340" y="518" className="svt">Inputs: model D1 rev B, steady,</text>
+                <text x="340" y="534" className="svt">building HVAC, 1.37 kW (figure F3).</text>
+                <text x="340" y="550" className="svt">Simulation, not measurement.</text>
+              </g>
+              <g className="fx-lay fx-hvac">
+                <polygon points="112.5,161.2 122.9,167.2 122.9,143.2 112.5,137.2" fill="#F2F1EC" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+                <polygon points="169.6,140.2 122.9,167.2 122.9,143.2 169.6,116.2" fill="#F2F1EC" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+                <polygon points="159.2,110.2 169.6,116.2 122.9,143.2 112.5,137.2" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+                <polygon points="229.4,92.5 291.7,128.5 260.6,146.5 198.2,110.5" fill="none" stroke="#A3A094" strokeWidth="1.1" strokeLinejoin="round" strokeDasharray="5 4" />
+                <line x1="245.0" y1="119.5" x2="245.0" y2="281.5" stroke="#C9C6BA" strokeWidth="1.0" strokeDasharray="2 4" />
+                <circle cx="245.0" cy="281.5" r="2.5" fill="none" stroke="#A3A094" strokeWidth="1" />
+                <polygon points="128.1,151.0 190.4,187.0 159.2,205.0 96.9,169.0" fill="none" stroke="#A3A094" strokeWidth="1.1" strokeLinejoin="round" strokeDasharray="5 4" />
+                <line x1="143.6" y1="178.0" x2="143.6" y2="340.0" stroke="#C9C6BA" strokeWidth="1.0" strokeDasharray="2 4" />
+                <circle cx="143.6" cy="340.0" r="2.5" fill="none" stroke="#A3A094" strokeWidth="1" />
+                <path d="M245.0 119.5 L350.0 80.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+                <circle cx="245.0" cy="119.5" r="2" fill="#A3A094" />
+                <text x="360.0" y="84.0" className="svt">ceiling return</text>
+                <path d="M122.9 155.2 L350.0 124.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+                <circle cx="122.9" cy="155.2" r="2" fill="#A3A094" />
+                <text x="360.0" y="128.0" className="svb">HVAC — side wall</text>
+                <text x="360.0" y="144.0" className="svt">1.76 kW · 400 CFM at 24 °C</text>
+                <path d="M143.6 178.0 L350.0 310.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+                <circle cx="143.6" cy="178.0" r="2" fill="#A3A094" />
+                <text x="360.0" y="314.0" className="svb">ceiling supply</text>
+                <text x="360.0" y="330.0" className="svt">240 CFM at 18 °C</text>
+              </g>
+              <polygon points="159.2,313.0 190.4,331.0 190.4,291.5 159.2,273.5" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <polygon points="237.2,304.0 190.4,331.0 190.4,291.5 237.2,264.5" fill="#E9E7DF" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <polygon points="206.0,246.5 237.2,264.5 190.4,291.5 159.2,273.5" fill="#F2F1EC" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <polygon points="159.2,313.0 190.4,331.0 190.4,291.5 159.2,273.5" fill="#F2C200" stroke="#17160F" strokeWidth="1.0" strokeLinejoin="round" />
+              <line x1="172.2" y1="319.9" x2="172.2" y2="287.5" stroke="#8C6E00" strokeWidth="1.0" />
+              <circle cx="172.2" cy="318.1" r="4" fill="#F2C200" stroke="#17160F" strokeWidth="1.1" />
+              <circle cx="172.2" cy="303.7" r="4" fill="#F2C200" stroke="#17160F" strokeWidth="1.1" />
+              <circle cx="172.2" cy="289.3" r="4" fill="#F2C200" stroke="#17160F" strokeWidth="1.1" />
+              <g className="fx-lay fx-sens">
+                <circle cx="172.2" cy="318.1" r="8" fill="none" stroke="#8C6E00" strokeWidth="1.2" opacity=".55" />
+                <circle cx="172.2" cy="303.7" r="8" fill="none" stroke="#8C6E00" strokeWidth="1.2" opacity=".55" />
+                <circle cx="172.2" cy="289.3" r="8" fill="none" stroke="#8C6E00" strokeWidth="1.2" opacity=".55" />
+                <text x="20" y="574" className="svb">Sensor readings · intake face, 50 mm · building HVAC, fan low</text>
+                <text x="20" y="596" className="svt">top edge</text>
+                <text x="98" y="596" className="svb" fontSize="13">24.0 °C</text>
+                <text x="210" y="596" className="svt">mid-height</text>
+                <text x="288" y="596" className="svb" fontSize="13">23.7 °C</text>
+                <text x="400" y="596" className="svt">bottom</text>
+                <text x="478" y="596" className="svb" fontSize="13">23.5 °C</text>
+                <text x="20" y="616" className="svt">Spread +0.5 K down the center line; F10 gives +0.4 K across the whole face.</text>
+                <text x="20" y="634" className="svt">Read from figure F10 by sampling its color scale, so approximate.</text>
+              </g>
+              <line x1="122.9" y1="364.0" x2="164.4" y2="388.0" stroke="#FFFFFE" strokeWidth="3.5" />
+              <polyline points="164.4,388.0 168.3,385.5 171.7,382.9 174.7,380.0 177.2,377.0 179.1,373.9 180.5,370.6 181.4,367.3 181.6,364.0 181.4,360.7 180.5,357.4 179.1,354.1 177.2,351.0 174.7,348.0 171.7,345.1 168.3,342.5 164.4,340.0" fill="none" stroke="#A3A094" strokeWidth="1.1" />
+              <line x1="122.9" y1="364.0" x2="164.4" y2="340.0" stroke="#17160F" strokeWidth="1.4" />
+              <line x1="28.3" y1="334.6" x2="153.0" y2="406.6" stroke="#17160F" strokeWidth="1.0" />
+              <line x1="50.1" y1="322.0" x2="28.3" y2="334.6" stroke="#C9C6BA" strokeWidth="1.0" />
+              <line x1="174.8" y1="394.0" x2="153.0" y2="406.6" stroke="#C9C6BA" strokeWidth="1.0" />
+              <text x="90.6" y="361.6" textAnchor="middle" className="svt" transform="rotate(30 90.6 361.6)">2.4 m</text>
+              <line x1="352.5" y1="316.6" x2="196.6" y2="406.6" stroke="#17160F" strokeWidth="1.0" />
+              <line x1="330.7" y1="304.0" x2="352.5" y2="316.6" stroke="#C9C6BA" strokeWidth="1.0" />
+              <line x1="174.8" y1="394.0" x2="196.6" y2="406.6" stroke="#C9C6BA" strokeWidth="1.0" />
+              <text x="274.6" y="352.6" textAnchor="middle" className="svt" transform="rotate(-30 274.6 352.6)">3.0 m</text>
+              <line x1="30.4" y1="310.6" x2="30.4" y2="148.6" stroke="#17160F" strokeWidth="1" />
+              <line x1="50.1" y1="322.0" x2="30.4" y2="310.6" stroke="#C9C6BA" strokeWidth="1" />
+              <line x1="50.1" y1="160.0" x2="30.4" y2="148.6" stroke="#C9C6BA" strokeWidth="1" />
+              <text x="22.4" y="229.6" textAnchor="middle" className="svt" transform="rotate(-90 22.4 229.6)">2.7 m</text>
+              <path d="M198.2 269.0 L350.0 186.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+              <circle cx="198.2" cy="269.0" r="2" fill="#A3A094" />
+              <text x="360.0" y="190.0" className="svb">cabinet — 0.6 × 0.9 m, 12U</text>
+              <text x="360.0" y="206.0" className="svt">rack power 1.37 kW peak · 130–200 CFM</text>
+              <path d="M172.2 289.3 L350.0 248.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+              <circle cx="172.2" cy="289.3" r="2" fill="#A3A094" />
+              <text x="360.0" y="252.0" className="svb" fill="#8C6E00">intake face · sensors</text>
+              <text x="360.0" y="268.0" className="svt" fill="#8C6E00">50 mm off the face, three heights</text>
+              <path d="M156.6 356.5 L350.0 372.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+              <circle cx="156.6" cy="356.5" r="2" fill="#A3A094" />
+              <text x="360.0" y="376.0" className="svb">front clearance — 1.2 m</text>
+              <path d="M141.0 374.5 L350.0 418.0" fill="none" stroke="#C9C6BA" strokeWidth="1" />
+              <circle cx="141.0" cy="374.5" r="2" fill="#A3A094" />
+              <text x="360.0" y="422.0" className="svt">door — front wall</text>
+              <text x="20" y="466" className="svb">Rack power 1.37 kW peak IT load</text>
+              <text x="20" y="486" className="svt">130–200 CFM · cooling 1.76 kW</text>
+              <text x="20" y="506" className="svt">ANSI/TIA-942 · BICSI 002 §6.6.4.4 clearances</text>
+              <text x="20" y="526" className="svt">No raised floor, no ceiling plenum</text>
+            </svg>
+            <div className="fx-btns">
+              <label htmlFor="fx-hvac">HVAC</label>
+              <label htmlFor="fx-temp">Temperature</label>
+              <label htmlFor="fx-sens">Sensors</label>
+            </div>
+            <figcaption className="mt-3 text-sm text-muted">
+              An edge data center sized for a retail business: 1.37 kW of rack power in a 12U cabinet, cooled by a 1.76 kW side-wall unit. The cabinet takes 0.54 m² of floor; the clearances around it make the room 7.2 m².{" "}
+              <b className="font-medium text-ink">HVAC</b>
+              {" "}adds the plant;{" "}
+              <b className="font-medium text-ink">Temperature</b>
+              {" "}cuts the room on the cabinet center line,{" "}
+              <b className="font-medium text-ink">Sensors</b>
+              {" "}gives the modeled reading at each of the three heights — cool supply air falling at the front, the exhaust plume rising behind the cabinet to the return. The field is model output, not measurement.
+            </figcaption>
+          </figure>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <figure className="mod p-5">
@@ -654,7 +834,7 @@ export default function ExamplesContent() {
             </div>
             <div className="border-t border-line py-4">
               <dt className="d text-lg">Electrical</dt>
-              <dd className="mt-1 text-sm text-muted">one UPS on the building supply. About 1 kW of IT load, an ordinary circuit rather than a new service.</dd>
+              <dd className="mt-1 text-sm text-muted">one UPS on the building supply. About 1 kW of IT load, an ordinary circuit, not a new service.</dd>
             </div>
             <div className="border-t border-line py-4">
               <dt className="d text-lg">Mechanical</dt>
@@ -679,7 +859,7 @@ export default function ExamplesContent() {
             <p className="mod-t">Worked example — manufacturing</p>
             <h2 id="pl-h" className="d h2 mt-3">Predictive maintenance in a plant</h2>
             <p className="mt-5 text-muted">The same intake, run for a manufacturing site: predictive maintenance on rotating equipment, with in-line visual inspection alongside it.</p>
-            <p className="mt-4 inline-block rounded-ctl bg-s2 px-2.5 py-1 text-sm">Illustrative rather than a deployment.</p>
+            <p className="mt-4 inline-block rounded-ctl bg-s2 px-2.5 py-1 text-sm">Illustrative, not a deployment.</p>
             <Image src="/assets/img/industrial.webp" className="ph mt-8 aspect-[4/3] w-full rounded-mod object-cover" alt="Motors and pumps on a factory floor fitted with vibration sensors" width={1600} height={1200} />
           </div>
           <dl className="divide-y divide-line self-start border-y border-line lg:col-span-6 lg:col-start-7">
@@ -692,7 +872,7 @@ export default function ExamplesContent() {
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
               <dt className="font-medium">Reach</dt>
               <dd className="text-muted">
-                Single-pair Ethernet to the asset, up to a kilometre on one pair, so the whole plant is served from one equipment room without distributed closets on the floor.
+                Single-pair Ethernet to the asset, up to a kilometer on one pair, so the whole plant is served from one equipment room without distributed closets on the floor.
               </dd>
             </div>
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
@@ -715,9 +895,9 @@ export default function ExamplesContent() {
           </dl>
         </div>
         <p className="d mt-14 max-w-4xl text-2xl leading-snug">
-          Retention rather than compute sets the size of the build, because the evidence a maintenance decision rests on has to be kept.{" "}
+          Retention, not compute, sets the size of the build, because the evidence a maintenance decision rests on has to be kept.{" "}
           <span className="text-muted">
-            And the operational layer reaches into the process itself, so the same architecture that watches the room also watches the machines the room exists to serve.
+            And the operational layer reaches into the process itself, so the same architecture that monitors the room also monitors the machines the room serves.
           </span>
         </p>
       </div>
@@ -733,13 +913,13 @@ export default function ExamplesContent() {
             <p className="mod-t">Worked example — agriculture</p>
             <h2 id="gh-h" className="d h2 mt-3">An autonomous greenhouse</h2>
             <p className="mt-5 text-muted">Controlled-environment agriculture, where sensing drives actuation without an operator in the loop.</p>
-            <p className="mt-4 inline-block rounded-ctl bg-s2 px-2.5 py-1 text-sm">Also illustrative rather than a deployment.</p>
+            <p className="mt-4 inline-block rounded-ctl bg-s2 px-2.5 py-1 text-sm">Also illustrative, not a deployment.</p>
           </div>
           <dl className="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7">
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
               <dt className="font-medium">Sensed population</dt>
               <dd className="text-muted">
-                Dense and three-dimensional — canopy, substrate and air at multiple heights across every bay: temperature, humidity, vapour-pressure deficit, CO
+                Dense and three-dimensional — canopy, substrate and air at multiple heights across every bay: temperature, humidity, vapor-pressure deficit, CO
                 <sub>2</sub>
                 , light, substrate moisture and conductivity, plus imaging for crop state.
               </dd>
@@ -760,27 +940,162 @@ export default function ExamplesContent() {
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
               <dt className="font-medium">Reach and power</dt>
               <dd className="text-muted">
-                Bays are long and there is nowhere to put a closet in a growing space. A kilometre on a single pair, with power classified per device, reaches the canopy from the head house without intermediate electronics in the humidity.
+                Bays are long and there is nowhere to put a closet in a growing space. A kilometer on a single pair, with power classified per device, reaches the canopy from the head house without intermediate electronics in the humidity.
               </dd>
             </div>
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
               <dt className="font-medium">Where inference runs</dt>
               <dd className="text-muted">
-                On site, and it must stay there. A control loop that holds an environmental setpoint cannot depend on a rural connection, and the consequence of a missed actuation is measured in crop rather than in an alert.
+                On site, and it must stay there. A control loop that holds an environmental setpoint cannot depend on a rural connection, and the consequence of a missed actuation is measured in crop, not in an alert.
               </dd>
             </div>
             <div className="grid gap-1 py-5 md:grid-cols-[170px_1fr]">
               <dt className="font-medium">Retention</dt>
               <dd className="text-muted">
-                Growing records against outcome — conditions held, interventions made, yield achieved — kept across a season so the next crop is planned from evidence rather than habit.
+                Growing records against outcome — conditions held, interventions made, yield achieved — kept across a season so the next crop is planned from evidence, not habit.
               </dd>
             </div>
           </dl>
         </div>
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="mod-t">The light is the actuator</p>
+            <h3 className="d mt-3 text-2xl leading-snug">LED nodes in the control loop</h3>
+            <p className="mt-5 text-muted">
+              Command records set spectrum or intensity at the drivers, closing the loop against what the cameras and sensors measure. A 1,500 sq ft flower bay carries roughly 75 to 90 LED nodes — one to every 16 sq ft on a 4 × 4 ft grid, overlapping 10 to 15 percent, holding 600 to 1,000 µmol/m²/s of PPFD across the canopy.
+            </p>
+            <p className="mt-4 inline-block rounded-ctl bg-s2 px-2.5 py-1 text-sm">A representative grid, not a specified installation.</p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <table className="w-full text-left text-[15px]">
+              <tbody className="divide-y divide-line border-y border-line">
+                <tr>
+                  <th scope="row" className="py-3 pr-4 align-top font-normal">Power, per node</th>
+                  <td className="py-3 text-muted">
+                    FMP at Class 4 — 100 W to beyond 2 kW, shutdown in 10 ms or less, to{" "}
+                    <span className="id">NEC 726</span>
+                    {" "}and{" "}
+                    <span className="id">UL 1400-1</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 pr-4 align-top font-normal">Control, per node</th>
+                  <td className="py-3 text-muted">
+                    Point-to-point{" "}
+                    <span className="id">10BASE-T1L</span>
+                    {" "}link segments, or a{" "}
+                    <span className="id">10BASE-T1M</span>
+                    {" "}multidrop mixing segment
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 pr-4 align-top font-normal">Nodes, per bay</th>
+                  <td className="py-3 text-muted">75 to 90 across 1,500 sq ft, each one addressable</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-5 text-sm text-muted">
+              Power and data on the same cable, across both four-pair and single-pair copper PHYs, is the subject of the{" "}
+              <span className="id text-ink">IEEE 802.3</span>
+              {" "}FMP Ethernet Interoperability Study Group.
+            </p>
+          </div>
+        </div>
+        <div className="mt-14 max-w-5xl">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h3 className="d text-2xl leading-snug">Sensing is tiered, not uniform</h3>
+              <p className="mt-4 text-muted">
+                Light is driven per fixture; climate is not. Each variable has its own spatial scale and its own place, so only the downward-facing types are placed at the LED node.
+              </p>
+            </div>
+            <figure className="lg:col-span-6 lg:col-start-7">
+              <svg viewBox="52 172 264 226" className="w-full max-w-[460px]" role="img" aria-labelledby="tier-t">
+                <title id="tier-t">Where each tier sits: sensors at the LED fixture, at canopy height, per bay, and in the root zone.</title>
+                <text x="56.7" y="188.7" fontSize="10.5" fontWeight="700" fill="#196B24">WHERE EACH TIER SITS</text>
+                <rect x="78.7" y="203.2" width="182.6" height="9.4" rx="2.82" fill="#0E2841" />
+                <circle cx="120.25" cy="219.45" r="3.75" fill="#0F9ED5" />
+                <circle cx="219.45" cy="219.45" r="3.75" fill="#0F9ED5" />
+                <circle cx="92.50" cy="250.00" r="4.30" fill="#7A5CC9" />
+                <text x="100.0" y="256.7" fontSize="9" fontWeight="700" fill="#7A5CC9">CO₂</text>
+                <circle cx="169.50" cy="304.10" r="4.90" fill="#1E8E5A" />
+                <rect x="66.9" y="313.8" width="206.3" height="26.0" rx="5.20" fill="#C9E6C2" />
+                <circle cx="93.25" cy="316.55" r="8.25" fill="#5BA86A" />
+                <circle cx="157.05" cy="316.55" r="9.05" fill="#4E9E5C" />
+                <circle cx="215.75" cy="316.95" r="7.85" fill="#5BA86A" />
+                <rect x="74.8" y="355.9" width="44.1" height="33.8" rx="4.06" fill="#8B5A2B" />
+                <rect x="148.0" y="355.9" width="44.1" height="33.8" rx="4.06" fill="#8B5A2B" />
+                <rect x="221.3" y="355.9" width="44.1" height="33.8" rx="4.06" fill="#8B5A2B" />
+                <rect x="169.6" y="357.5" width="1.1" height="23.6" fill="#A9742E" />
+                <circle cx="169.85" cy="358.05" r="3.75" fill="#A9742E" />
+                <rect x="64.6" y="392.5" width="211.0" height="1.2" fill="#9AA7B2" />
+                <circle cx="90.70" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="115.90" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="141.10" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="166.30" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="191.50" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="216.70" cy="207.90" r="2.50" fill="#FFD24D" />
+                <circle cx="241.90" cy="207.90" r="2.50" fill="#FFD24D" />
+                <text x="264.6" y="212.1" fontSize="11" fontWeight="700" fill="#E0922F">LED</text>
+                <text x="264.6" y="222.1" fontSize="8" fontWeight="700" fill="#5A6772">fixture</text>
+              </svg>
+            </figure>
+          </div>
+          <table className="mt-6 w-full text-left text-[15px]">
+            <tbody className="divide-y divide-line border-y border-line">
+              <tr>
+                <th scope="row" className="py-4 pr-4 align-top font-medium">
+                  <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: "#0F9ED5", boxShadow: "inset 0 0 0 1px #17160F" }}></span>
+                  At the LED
+                </th>
+                <td className="py-4 pr-4 align-top">
+                  IR leaf temperature, vision camera, optionally CO
+                  <sub>2</sub>
+                </td>
+                <td className="py-4 align-top text-muted">a subset of the nodes, facing down</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-4 pr-4 align-top font-medium">
+                  <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: "#1E8E5A", boxShadow: "inset 0 0 0 1px #17160F" }}></span>
+                  At canopy height
+                </th>
+                <td className="py-4 pr-4 align-top">air temperature and relative humidity, giving vapor-pressure deficit; air velocity</td>
+                <td className="py-4 align-top text-muted">about 1 per 500 sq ft, three to a bay, clear of the heat plume</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-4 pr-4 align-top font-medium">
+                  <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: "#7A5CC9", boxShadow: "inset 0 0 0 1px #17160F" }}></span>
+                  Per bay
+                </th>
+                <td className="py-4 pr-4 align-top">
+                  CO
+                  <sub>2</sub>
+                  {" "}and barometric pressure
+                </td>
+                <td className="py-4 align-top text-muted">about 1 per bay — well mixed, near uniform</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-4 pr-4 align-top font-medium">
+                  <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: "#A9742E", boxShadow: "inset 0 0 0 1px #17160F" }}></span>
+                  In the root zone
+                </th>
+                <td className="py-4 pr-4 align-top">substrate moisture, electrical conductivity, temperature and pH</td>
+                <td className="py-4 align-top text-muted">about 1 per 100 sq ft, per irrigation zone, in the medium</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-5 max-w-[70ch] text-muted">
+            On that same bay it is 75 to 90 LED and actuator nodes against roughly three air-climate sensors — one for every 25 to 30 nodes — one CO
+            <sub>2</sub>
+            {" "}sensor, and substrate sensing per irrigation zone.{" "}
+            <b className="font-medium text-ink">Each variable is sampled at its own scale</b>
+            , and only what belongs at the node is put there.
+          </p>
+        </div>
         <p className="d mt-14 max-w-4xl text-2xl leading-snug">
           This is the case that most clearly separates the two AI domains and then rejoins them.{" "}
           <span className="text-muted">
-            The operational layer is running the facility outright, and the business layer above it — yield, labour, energy per unit of crop — reads the same sensor population to a different end.
+            The operational layer is running the facility outright, and the business layer above it — yield, labor, energy per unit of crop — reads the same sensor population to a different end.
           </span>
         </p>
       </div>

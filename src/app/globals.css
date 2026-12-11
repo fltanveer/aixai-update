@@ -168,24 +168,27 @@ html.menu-open{overflow:hidden}
 @keyframes loop-c3{0%,58%{box-shadow:0 0 0 0 transparent;background-color:var(--s2)}63%,72%{box-shadow:0 0 0 2px #F2C200;background-color:#FFF6CC}82%,100%{box-shadow:0 0 0 0 transparent;background-color:var(--s2)}}
 .loop-wave{animation:loop-wave var(--lt) ease-out infinite}.loop-wave-2{animation-delay:.12s}
 @keyframes loop-wave{0%{opacity:.15}8%{opacity:1}24%,100%{opacity:.15}}
-.loop-gear{transform-box:fill-box;transform-origin:center;animation:loop-gear var(--lt) linear infinite}
-@keyframes loop-gear{0%,60%{transform:rotate(0)}76%,100%{transform:rotate(240deg)}}
-.loop-conn{position:relative;align-self:center;justify-self:center;width:2px;height:28px;border-radius:2px;background:#E8DFB6}
+.loop-arcwrap{position:relative}
+.loop-conn{position:relative;align-self:center;justify-self:center;width:2px;height:28px;border-radius:2px;background:#7A6000}
 .loop-conn::after{content:"";position:absolute;left:50%;width:7px;height:7px;border-radius:50%;background:#E3A900;transform:translate(-50%,-50%);opacity:0}
 .loop-k1::after{animation:loop-k1v var(--lt) cubic-bezier(.45,0,.55,1) infinite}
 .loop-k2::after{animation:loop-k2v var(--lt) cubic-bezier(.45,0,.55,1) infinite}
 @keyframes loop-k1v{0%,12%{top:0;opacity:0}14%{opacity:1}26%{top:100%;opacity:1}28%,100%{top:100%;opacity:0}}
 @keyframes loop-k2v{0%,46%{top:0;opacity:0}48%{opacity:1}60%{top:100%;opacity:1}62%,100%{top:100%;opacity:0}}
 @media (min-width:640px){
-  .loop-conn{width:100%;height:2px}
-  .loop-conn::after{top:50%;left:0}
-  .loop-k1::after{animation-name:loop-k1h}.loop-k2::after{animation-name:loop-k2h}
-  @keyframes loop-k1h{0%,12%{left:0;opacity:0}14%{opacity:1}26%{left:100%;opacity:1}28%,100%{left:100%;opacity:0}}
-  @keyframes loop-k2h{0%,46%{left:0;opacity:0}48%{opacity:1}60%{left:100%;opacity:1}62%,100%{left:100%;opacity:0}}
-  /* the way back: from under "actuators act" to under "Sensors measure" */
-  .loop-return{position:relative;height:22px;margin:0 calc((100% - 80px) / 6);border:1.5px dashed #CFCBBE;border-top:0;border-radius:0 0 14px 14px}
+  /* the two legs: one bracket off the circle’s right edge, an arm to each box */
+  .loop-arc{position:absolute;left:0;right:0;top:25%;bottom:25%;border:1.5px solid #7A6000;border-right:0;border-radius:14px 0 0 14px}
+  .loop-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#E3A900;transform:translate(-50%,-50%);opacity:0}
+  .loop-dot-s{animation:loop-dot-s var(--lt) cubic-bezier(.45,0,.55,1) infinite}
+  .loop-dot-a{animation:loop-dot-a var(--lt) cubic-bezier(.45,0,.55,1) infinite}
+  /* sense: in along the top arm, down to the circle */
+  @keyframes loop-dot-s{0%,12%{left:100%;top:0;opacity:0}14%{opacity:1}22%{left:0;top:0;opacity:1}28%{left:0;top:50%;opacity:1}30%,100%{left:0;top:50%;opacity:0}}
+  /* act: down from the circle, out along the bottom arm */
+  @keyframes loop-dot-a{0%,46%{left:0;top:50%;opacity:0}48%{opacity:1}54%{left:0;top:100%;opacity:1}62%{left:100%;top:100%;opacity:1}64%,100%{left:100%;top:100%;opacity:0}}
+  /* the way back: from "actuators act" around the right side to "Sensors measure" */
+  .loop-return{position:absolute;right:0;top:25%;bottom:25%;width:22px;border:1.5px dashed #A3A094;border-left:0;border-radius:0 14px 14px 0}
   .loop-return i{position:absolute;width:7px;height:7px;border-radius:50%;background:#17160F;transform:translate(-50%,-50%);opacity:0;animation:loop-back var(--lt) cubic-bezier(.45,0,.55,1) infinite}
-  @keyframes loop-back{0%,72%{left:100%;top:0;opacity:0}74%{opacity:1}78%{left:100%;top:100%}94%{left:0;top:100%;opacity:1}98%{left:0;top:0;opacity:1}100%{left:0;top:0;opacity:0}}
+  @keyframes loop-back{0%,72%{left:0;top:100%;opacity:0}74%{opacity:1}78%{left:100%;top:100%}94%{left:100%;top:0;opacity:1}98%{left:0;top:0;opacity:1}100%{left:0;top:0;opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){.loop *,.loop *::after{animation:none!important}}
 
@@ -202,4 +205,40 @@ html.menu-open{overflow:hidden}
   .rv,.rv-media{opacity:1!important;transform:none!important}
   .page-enter{animation:none}
   .menu,.menu-link,.burger-i i,.hdr{transition:none}
+}
+
+/* figure layers, toggled with no script so the markup ports unchanged */
+.fx-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fx-lay{opacity:1;transition:opacity .3s var(--ease)}
+#fx-hvac:checked ~ .fx-svg .fx-hvac{opacity:0}
+#fx-temp:checked ~ .fx-svg .fx-temp{opacity:0}
+#fx-sens:checked ~ .fx-svg .fx-sens{opacity:0}
+.fx-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fx-btns label{cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 15px;
+  font:500 14px var(--font-display),sans-serif;color:var(--muted);background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--line);
+  transition:background-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease)}
+.fx-btns label::before{content:"";width:9px;height:9px;border-radius:3px;box-shadow:inset 0 0 0 1px #A3A094}
+@media (hover:hover){.fx-btns label:hover{background:var(--s2)}}
+#fx-hvac:not(:checked) ~ .fx-btns [for=fx-hvac],
+#fx-temp:not(:checked) ~ .fx-btns [for=fx-temp],
+#fx-sens:not(:checked) ~ .fx-btns [for=fx-sens]{background:#FFF6CC;color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+#fx-hvac:not(:checked) ~ .fx-btns [for=fx-hvac]::before,
+#fx-temp:not(:checked) ~ .fx-btns [for=fx-temp]::before,
+#fx-sens:not(:checked) ~ .fx-btns [for=fx-sens]::before{background:var(--acc);box-shadow:inset 0 0 0 1px var(--ink)}
+#fx-hvac:focus-visible ~ .fx-btns [for=fx-hvac],
+#fx-temp:focus-visible ~ .fx-btns [for=fx-temp],
+#fx-sens:focus-visible ~ .fx-btns [for=fx-sens]{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.fx-lay{transition:none}}
+
+/* the hero's cabinet band: two steps below .svt, and a size-up on narrow screens,
+   where the 590-unit canvas renders at about 0.6 of a unit per pixel */
+#premises .cab-s{font-size:11px}
+#premises .cab-xs{font-size:9px}
+@media (max-width:639px){
+  #premises .svt{font-size:17px}
+  #premises .svm{font-size:16px}
+  #premises .svb{font-size:20px}
+  #premises .cab-s{font-size:16px}
+  #premises .cab-xs{font-size:14px}
 }

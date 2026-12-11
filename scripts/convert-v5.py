@@ -157,6 +157,9 @@ class Emitter:
             attrs = " ".join(f"{ATTR_CASE.get(k, k)}={{{v}}}" if k in ("width", "height") else f"{ATTR_CASE.get(k, k)}={js_str(v)}"
                              for k, v in props.items())
             return f'{pad}<Image src={js_str("/" + a["src"])} {attrs} />'
+        if n.tag == "iframe" and "ctl-sim" in a.get("class", ""):
+            self.imports.add("ControlSim")
+            return f'{pad}<ControlSim src={js_str("/" + a["src"])} title={js_str(a["title"])} />'
         if n.tag == "Link":
             self.imports.add("Link")
         tag = TAG_CASE.get(n.tag, n.tag)
@@ -203,6 +206,7 @@ def fix_links(root):
 IMPORTS = {
     "Link": 'import Link from "next/link";',
     "Image": 'import Image from "next/image";',
+    "ControlSim": 'import ControlSim from "@/components/ControlSim";',
     "PremisesFigure": 'import PremisesFigure from "@/components/PremisesFigure";',
     "StackExplorer": 'import StackExplorer from "@/components/StackExplorer";',
     "LazyVideo": 'import LazyVideo from "@/components/LazyVideo";',

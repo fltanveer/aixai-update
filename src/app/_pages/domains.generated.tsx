@@ -91,7 +91,7 @@ export default function DomainsContent() {
             <h2 id="ot-h" className="d h2 mt-3">What the loop closes on</h2>
           </div>
           <p className="measure text-lg lg:col-span-6 lg:col-start-7 lg:pt-10">
-            Each domain already holds the device population an operational layer acts on — installed as separate subsystems rather than as one instrumented layer.
+            Each domain already holds the device population an operational layer acts on — installed as separate subsystems, not as one instrumented layer.
           </p>
         </div>
         <div className="mt-12 divide-y divide-line border-y border-line">
@@ -166,9 +166,219 @@ export default function DomainsContent() {
     </section>
     <section className="py-20 md:py-28" aria-labelledby="dc-h">
       <div className="mx-auto grid max-w-page items-center gap-10 px-5 md:px-8 lg:grid-cols-12">
-        <Image src="/assets/img/datacenter.webp" className="ph aspect-[4/3] w-full rounded-mod object-cover lg:col-span-6" alt="A small edge data center room inside a commercial building with two rows of white cabinets" width={1600} height={1200} />
+        <figure className="lg:col-span-6">
+          <svg id="dc-room" className="block w-full" viewBox="-66 14 722 680" role="img" aria-labelledby="dcr-t">
+            <title id="dcr-t">
+              The edge data center as a room inside a premises, with the cabinet opened out as its twelve rack units; the operational devices it serves are distributed through the building beyond the room.
+            </title>
+            <g>
+              <polygon points="498.3,374.5 500.4,376.0 501.9,377.7 502.9,379.5 503.2,381.4 502.9,383.3 501.9,385.1 500.4,386.8 498.3,388.3 283.1,512.5 280.6,513.7 277.7,514.6 274.5,515.2 271.2,515.4 267.9,515.2 264.7,514.6 261.8,513.7 259.2,512.5 91.9,415.9 89.8,414.4 88.3,412.7 87.3,410.9 87.0,409.0 87.3,407.1 88.3,405.3 89.8,403.6 91.9,402.1 307.0,277.9 309.6,276.7 312.5,275.8 315.7,275.2 319.0,275.0 322.3,275.2 325.5,275.8 328.4,276.7 331.0,277.9" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
+              <polygon points="175.6,353.8 366.8,464.2 283.1,512.5 280.6,513.7 277.7,514.6 274.5,515.2 271.2,515.4 267.9,515.2 264.7,514.6 261.8,513.7 259.2,512.5 91.9,415.9 89.8,414.4 88.3,412.7 87.3,410.9 87.0,409.0 87.3,407.1 88.3,405.3 89.8,403.6 91.9,402.1" fill="#FFFBEA" stroke="none" />
+              <line x1="366.8" y1="298.6" x2="127.8" y2="436.6" stroke="#ECEAE2" />
+              <line x1="414.6" y1="326.2" x2="175.6" y2="464.2" stroke="#ECEAE2" />
+              <line x1="462.4" y1="353.8" x2="223.4" y2="491.8" stroke="#ECEAE2" />
+              <line x1="271.2" y1="298.6" x2="462.4" y2="409.0" stroke="#ECEAE2" />
+              <line x1="223.4" y1="326.2" x2="414.6" y2="436.6" stroke="#ECEAE2" />
+              <line x1="175.6" y1="353.8" x2="366.8" y2="464.2" stroke="#ECEAE2" />
+              <line x1="127.8" y1="381.4" x2="319.0" y2="491.8" stroke="#ECEAE2" />
+              <polygon points="307.0,277.9 91.9,402.1 91.9,153.7 307.0,29.5" fill="#E9E7DF" stroke="none" />
+              <polygon points="331.0,277.9 498.3,374.5 498.3,126.1 331.0,29.5" fill="#F2F1EC" stroke="none" />
+              <polygon points="307.0,277.9 309.6,276.7 309.6,28.3 307.0,29.5" fill="#eae8e0" stroke="#eae8e0" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="309.6,276.7 312.5,275.8 312.5,27.4 309.6,28.3" fill="#ebe9e1" stroke="#ebe9e1" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="312.5,275.8 315.7,275.2 315.7,26.8 312.5,27.4" fill="#eceae3" stroke="#eceae3" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="315.7,275.2 319.0,275.0 319.0,26.6 315.7,26.8" fill="#edebe5" stroke="#edebe5" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="319.0,275.0 322.3,275.2 322.3,26.8 319.0,26.6" fill="#eeede6" stroke="#eeede6" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="322.3,275.2 325.5,275.8 325.5,27.4 322.3,26.8" fill="#efeee8" stroke="#efeee8" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="325.5,275.8 328.4,276.7 328.4,28.3 325.5,27.4" fill="#f0efea" stroke="#f0efea" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="328.4,276.7 331.0,277.9 331.0,29.5 328.4,28.3" fill="#f1f0eb" stroke="#f1f0eb" strokeWidth="0.6" strokeLinejoin="round" />
+              <polygon points="91.9,402.1 307.0,277.9 309.6,276.7 312.5,275.8 315.7,275.2 319.0,275.0 322.3,275.2 325.5,275.8 328.4,276.7 331.0,277.9 498.3,374.5 498.3,126.1 331.0,29.5 328.4,28.3 325.5,27.4 322.3,26.8 319.0,26.6 315.7,26.8 312.5,27.4 309.6,28.3 307.0,29.5 91.9,153.7" fill="none" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
+              <polygon points="506.2,369.9 498.3,374.5 498.3,126.1 506.2,121.5" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
+              <polygon points="84.0,397.5 91.9,402.1 91.9,153.7 84.0,149.1" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
+              <polygon points="91.9,153.7 307.0,29.5 309.6,28.3 312.5,27.4 315.7,26.8 319.0,26.6 322.3,26.8 325.5,27.4 328.4,28.3 331.0,29.5 498.3,126.1 506.2,121.5 338.9,24.9 334.6,22.9 329.8,21.4 324.5,20.4 319.0,20.1 313.5,20.4 308.2,21.4 303.4,22.9 299.1,24.9 84.0,149.1" fill="#FFFFFE" stroke="#17160F" strokeWidth="1" strokeLinejoin="round" />
+              <polygon points="354.9,57.1 450.5,112.3 402.7,139.9 307.0,84.7" fill="none" stroke="#A3A094" strokeWidth="1.1" strokeDasharray="5 4" />
+              <polygon points="199.5,146.8 295.1,202.0 247.3,229.6 151.7,174.4" fill="none" stroke="#A3A094" strokeWidth="1.1" strokeDasharray="5 4" />
+              <polyline points="255.3,510.2 261.2,506.4 266.5,502.3 271.0,497.9 274.8,493.3 277.8,488.5 279.9,483.6 281.2,478.5 281.7,473.4 281.2,468.3 279.9,463.2 277.8,458.3 274.8,453.5 271.0,448.9 266.5,444.5 261.2,440.4 255.3,436.6" fill="none" stroke="#A3A094" strokeWidth="1.1" />
+              <line x1="191.5" y1="473.4" x2="255.3" y2="436.6" stroke="#17160F" strokeWidth="1.4" />
+            </g>
+            <g>
+              <path d="M271.2 409.0L405.0 331.7L327.0 286.6L331.7 35.5L319.0 42.8" className="run" data-k="cam" />
+              <path d="M271.2 409.0L185.1 359.3L284.7 301.8L275.2 296.3L275.2 179.5" className="run" data-k="fire" />
+              <path d="M271.2 409.0L185.1 359.3L221.0 338.6L211.4 160.1" className="run" data-k="cool" />
+              <path d="M271.2 409.0L405.0 331.7L405.0 331.7L414.6 326.2L414.6 154.2" className="run" data-k="room" />
+              <path d="M271.2 409.0L185.1 359.3L225.0 336.3L215.4 330.8L215.4 241.6" className="run" data-k="power" />
+              <path d="M271.2 409.0L185.1 359.3L249.7 322.1L244.9 70.9L281.6 92.1" className="run" data-k="led" />
+              <path d="M271.2 409.0L405.0 331.7L474.4 371.7L456.8 381.9" className="run" data-k="mach" />
+              <path d="M271.2 409.0L185.1 359.3L149.3 380.0L139.7 374.5L139.7 234.7" className="run" data-k="room" />
+              <path d="M271.2 409.0L405.0 331.7L405.0 331.7L409.8 80.6L315.0 135.3" className="run" data-k="fire" />
+              <path d="M271.2 409.0L185.1 359.3L170.0 368.1L165.2 116.9L201.9 138.1" className="run" data-k="led" />
+              <path d="M271.2 409.0L185.1 359.3L125.4 393.8L115.8 388.3L115.8 303.7" className="run" data-k="access" />
+              <path d="M271.2 409.0L185.1 359.3L113.4 400.7L103.9 395.2L103.9 189.1" className="run" data-k="cam" />
+              <path d="M271.2 409.0L251.3 420.5L251.3 420.5L251.3 415.9" className="run" data-k="room" />
+            </g>
+            <g>
+              <path d="M271.2 409.0L405.0 331.7L327.0 286.6L331.7 35.5L319.0 42.8" className="run pulse" data-k="cam" />
+              <path d="M271.2 409.0L185.1 359.3L284.7 301.8L275.2 296.3L275.2 179.5" className="run pulse" data-k="fire" />
+              <path d="M271.2 409.0L185.1 359.3L221.0 338.6L211.4 160.1" className="run pulse" data-k="cool" />
+              <path d="M271.2 409.0L405.0 331.7L405.0 331.7L414.6 326.2L414.6 154.2" className="run pulse" data-k="room" />
+              <path d="M271.2 409.0L185.1 359.3L225.0 336.3L215.4 330.8L215.4 241.6" className="run pulse" data-k="power" />
+              <path d="M271.2 409.0L185.1 359.3L249.7 322.1L244.9 70.9L281.6 92.1" className="run pulse" data-k="led" />
+              <path d="M271.2 409.0L405.0 331.7L474.4 371.7L456.8 381.9" className="run pulse" data-k="mach" />
+              <path d="M271.2 409.0L185.1 359.3L149.3 380.0L139.7 374.5L139.7 234.7" className="run pulse" data-k="room" />
+              <path d="M271.2 409.0L405.0 331.7L405.0 331.7L409.8 80.6L315.0 135.3" className="run pulse" data-k="fire" />
+              <path d="M271.2 409.0L185.1 359.3L170.0 368.1L165.2 116.9L201.9 138.1" className="run pulse" data-k="led" />
+              <path d="M271.2 409.0L185.1 359.3L125.4 393.8L115.8 388.3L115.8 303.7" className="run pulse" data-k="access" />
+              <path d="M271.2 409.0L185.1 359.3L113.4 400.7L103.9 395.2L103.9 189.1" className="run pulse" data-k="cam" />
+              <path d="M271.2 409.0L251.3 420.5L251.3 420.5L251.3 415.9" className="run pulse" data-k="room" />
+            </g>
+            <g>
+              <g>
+                <polygon points="247.3,395.2 295.1,422.8 295.1,257.2 247.3,229.6" fill="#3A5A9C" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="366.8,381.4 295.1,422.8 295.1,257.2 366.8,215.8" fill="#6A8BCB" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="319.0,188.2 366.8,215.8 295.1,257.2 247.3,229.6" fill="#5577BC" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <line x1="247.3" y1="229.6" x2="295.1" y2="257.2" stroke="#F2C200" strokeWidth="3" strokeLinecap="round" />
+              </g>
+              <g className="dev" data-k="cam">
+                <path d="M312.0 59.1h14l-7 10z" strokeLinejoin="round" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="fire">
+                <rect x="269.2" y="154.9" width="12" height="16" rx="2" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="cool">
+                <polygon points="175.6,162.4 191.5,171.6 191.5,134.8 175.6,125.6" fill="#E3E1D8" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="263.2,130.2 191.5,171.6 191.5,134.8 263.2,93.4" fill="#FFFFFE" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="247.3,84.2 263.2,93.4 191.5,134.8 175.6,125.6" fill="#F2F1EC" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+              </g>
+              <g className="dev" data-k="room">
+                <circle cx="414.6" cy="137.6" r="6" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="power">
+                <rect x="209.4" y="217.0" width="12" height="16" rx="2" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="led">
+                <polygon points="278.4,99.4 381.9,159.2 381.9,155.5 278.4,95.7" fill="#E6CF6A" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="388.3,155.5 381.9,159.2 381.9,155.5 388.3,151.9" fill="#FFFBEA" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="284.7,92.1 388.3,151.9 381.9,155.5 278.4,95.7" fill="#FFF6CC" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <line x1="278.4" y1="99.4" x2="381.9" y2="159.2" stroke="#F2C200" strokeWidth="1.8" strokeLinecap="round" />
+              </g>
+              <g className="dev" data-k="mach">
+                <polygon points="427.4,383.2 454.4,398.9 454.4,341.8 427.4,326.2" fill="#D9D6CB" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="486.3,380.5 454.4,398.9 454.4,341.8 486.3,323.4" fill="#EFEDE5" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="459.2,307.8 486.3,323.4 454.4,341.8 427.4,326.2" fill="#F2F1EC" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+              </g>
+              <g className="dev" data-k="room">
+                <circle cx="139.7" cy="218.1" r="6" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="fire">
+                <path d="M320.6 142.2L315.0 145.5L309.4 142.2L309.4 135.7L315.0 132.5L320.6 135.7Z" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="led">
+                <polygon points="198.7,145.4 302.3,205.2 302.3,201.5 198.7,141.7" fill="#E6CF6A" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="308.6,201.5 302.3,205.2 302.3,201.5 308.6,197.9" fill="#FFFBEA" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <polygon points="205.1,138.1 308.6,197.9 302.3,201.5 198.7,141.7" fill="#FFF6CC" stroke="#17160F" strokeWidth="0.8" strokeLinejoin="round" />
+                <line x1="198.7" y1="145.4" x2="302.3" y2="205.2" stroke="#F2C200" strokeWidth="1.8" strokeLinecap="round" />
+              </g>
+              <g className="dev" data-k="access">
+                <rect x="110.8" y="280.1" width="10" height="14" rx="2" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+                <circle cx="117.3" cy="287.1" r="1.6" fill="#17160F" />
+              </g>
+              <g className="dev" data-k="cam">
+                <path d="M96.9 168.6h14l-7 10z" strokeLinejoin="round" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+              <g className="dev" data-k="room">
+                <circle cx="251.3" cy="415.9" r="6" fill="#FFFFFE" stroke="#17160F" strokeWidth="1.25" />
+              </g>
+            </g>
+            <g className="cab-band">
+              <circle cx="295.1" cy="422.8" r="2.6" fill="#3A5A9C" />
+              <path d="M295.1 422.8V568" fill="none" stroke="#3A5A9C" strokeWidth="1.2" strokeDasharray="1 3" />
+              <g transform="translate(36 540)">
+                <rect x="0" y="1" width="11" height="8" rx="1.5" fill="#3A5A9C" />
+                <path d="M2.4 1V-1.1A3.1 3.1 0 0 1 8.6-1.1V1" fill="none" stroke="#3A5A9C" strokeWidth="1.5" />
+              </g>
+              <text x="55" y="550" className="svb" fill="#17160F">AI IT — runs the business</text>
+              <text x="554" y="550" textAnchor="end" className="svt">the 12U cabinet, opened out</text>
+              <rect x="36" y="568" width="518" height="64" rx="10" fill="#3A5A9C" stroke="#17160F" />
+              <rect x="40" y="572" width="510" height="56" rx="7" fill="#2B467F" stroke="none" />
+              <g>
+                <rect x="44.0" y="578" width="38.8" height="44" rx="3" fill="#FFFFFE" stroke="#17160F" />
+                <line x1="51.0" y1="588" x2="75.8" y2="588" stroke="#A3A094" />
+                <line x1="51.0" y1="596" x2="75.8" y2="596" stroke="#A3A094" />
+              </g>
+              <g>
+                <rect x="85.8" y="578" width="38.8" height="44" rx="3" fill="#FFFFFE" stroke="#17160F" />
+                <line x1="92.8" y1="588" x2="117.7" y2="588" stroke="#A3A094" />
+                <line x1="92.8" y1="596" x2="117.7" y2="596" stroke="#A3A094" />
+                <line x1="92.8" y1="604" x2="117.7" y2="604" stroke="#A3A094" />
+              </g>
+              <g>
+                <rect x="127.7" y="578" width="80.7" height="44" rx="3" fill="#F2F1EC" stroke="#D6D3C7" />
+                <line x1="137.7" y1="587" x2="198.3" y2="587" stroke="#B8B5A8" />
+                <line x1="137.7" y1="594" x2="198.3" y2="594" stroke="#B8B5A8" />
+                <line x1="137.7" y1="601" x2="198.3" y2="601" stroke="#B8B5A8" />
+                <text x="168.0" y="616" textAnchor="middle" className="svt cab-xs">vents</text>
+              </g>
+              <g>
+                <rect x="378.7" y="578" width="80.7" height="44" rx="3" fill="#F2F1EC" stroke="#D6D3C7" />
+                <line x1="388.7" y1="587" x2="449.3" y2="587" stroke="#B8B5A8" />
+                <line x1="388.7" y1="594" x2="449.3" y2="594" stroke="#B8B5A8" />
+                <line x1="388.7" y1="601" x2="449.3" y2="601" stroke="#B8B5A8" />
+                <text x="419.0" y="616" textAnchor="middle" className="svt cab-xs">vents</text>
+              </g>
+              <g>
+                <rect x="211.3" y="578" width="164.3" height="44" rx="3" fill="#1C2A4D" stroke="#17160F" />
+                <rect x="211.3" y="578" width="3.5" height="44" fill="#F2C200" />
+                <text x="222.3" y="591" className="svt cab-s" fill="#FBFBF8">AI node</text>
+                <text x="367.7" y="591" textAnchor="end" className="svm cab-xs" fill="#F2C200">EDA</text>
+                <rect x="219.3" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+                <rect x="245.2" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+                <rect x="271.1" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+                <rect x="297.0" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+                <rect x="322.9" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+                <rect x="348.8" y="598" width="22.9" height="16" rx="2" fill="#FFFFFE" fillOpacity="0.06" stroke="#7F93C0" strokeWidth="0.8" />
+              </g>
+              <g>
+                <rect x="462.3" y="578" width="80.7" height="44" rx="3" fill="#F2C200" stroke="#17160F" />
+                <text x="502.7" y="594" textAnchor="middle" className="svt cab-s" fill="#17160F">UPS</text>
+                <text x="502.7" y="608" textAnchor="middle" className="svt cab-xs" fill="#8C6E00">Electrical</text>
+              </g>
+              <path d="M63.4 632v29" stroke="#A3A094" fill="none" />
+              <text x="56.4" y="672" className="svt cab-s">Demarcation · MDA</text>
+              <path d="M295.1 632v11" stroke="#A3A094" fill="none" />
+              <text x="295.1" y="654" textAnchor="middle" className="svt cab-s">accelerators, storage</text>
+              <text x="554" y="654" textAnchor="end" className="svm cab-s">12U · 1.37 kW</text>
+              <path d="M105.3 632v11" stroke="#A3A094" fill="none" />
+              <text x="98.3" y="654" className="svt cab-s">Switch · HDA</text>
+            </g>
+            <g className="prem">
+              <rect x="-56" y="34" width="702" height="474" rx="18" fill="none" stroke="#A3A094" strokeWidth="1.2" strokeDasharray="5 6" />
+              <rect x="-42" y="23" width="104" height="22" rx="11" fill="#FFFFFE" stroke="#A3A094" />
+              <text x="10" y="38.4" textAnchor="middle" className="svt">the premises</text>
+              <path d="M-24 196 L34 214" fill="none" stroke="#F2C200" strokeWidth="1.6" />
+              <g transform="translate(-40 186)">
+                <circle cx="8" cy="8" r="5" className="sv" />
+              </g>
+              <path d="M-24 372 L40 352" fill="none" stroke="#F2C200" strokeWidth="1.6" />
+              <g transform="translate(-40 362)">
+                <path d="M3 4h10L8 12z" className="sv" />
+              </g>
+              <path d="M614 196 L556 214" fill="none" stroke="#F2C200" strokeWidth="1.6" />
+              <g transform="translate(606 186)">
+                <rect x="3" y="4" width="10" height="8" rx="1" className="sv" />
+                <path d="M5 12v3M8 12v3M11 12v3" className="sv" />
+              </g>
+              <path d="M614 372 L550 352" fill="none" stroke="#F2C200" strokeWidth="1.6" />
+              <g transform="translate(606 362)">
+                <circle cx="8" cy="8" r="5.5" className="sv" />
+                <path d="M8 2.5v11M2.5 8h11" className="sv" />
+              </g>
+            </g>
+          </svg>
+          <figcaption className="mt-3 text-sm text-muted">
+            The Overview figure, set in the premises it belongs to — the room, the twelve rack units it holds, and the devices it serves out in the building.
+          </figcaption>
+        </figure>
         <div className="lg:col-span-5 lg:col-start-8">
-          <h2 id="dc-h" className="d text-3xl leading-tight">A data center is a domain type located within one of those premises domains, not a category beside them.</h2>
+          <h2 id="dc-h" className="d text-3xl leading-tight">An edge data center is a domain type located within one of those premises domains, not a category beside them.</h2>
           <p className="mt-5 text-muted">
             An edge data center is a room inside a store, a plant, a clinic, a campus or an office — cabled as part of that premises, powered from that building, and maintained by whoever maintains the rest of it. Two standards therefore apply at once: the premises standard that governs the building it sits in, and{" "}
             <span className="id text-ink">ANSI/TIA-942</span>
@@ -248,7 +458,7 @@ export default function DomainsContent() {
                   <span className="id text-base">IQBI</span>
                 </th>
                 <td className="p-5 align-top font-medium">Intelligent Building</td>
-                <td className="p-5 align-top text-muted">The general commercial building profile — the baseline from which the vertical profiles are specialised.</td>
+                <td className="p-5 align-top text-muted">The general commercial building profile — the baseline from which the vertical profiles are specialized.</td>
                 <td className="p-5 align-top text-sm">
                   <span className="id">ANSI/TIA-568.1</span>
                   {" "}· commercial
@@ -282,7 +492,7 @@ export default function DomainsContent() {
         <div className="mt-20 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="d h2">Common profile structure</h2>
-            <p className="mt-4 text-muted">Every domain profile is organised identically.</p>
+            <p className="mt-4 text-muted">Every domain profile is organized identically.</p>
           </div>
           <ol className="divide-y divide-line border-y border-line text-[15px] lg:col-span-8">
             <li className="grid grid-cols-[40px_1fr] gap-x-4 gap-y-1 py-4 md:grid-cols-[40px_240px_1fr]">
@@ -305,7 +515,7 @@ export default function DomainsContent() {
             </li>
             <li className="grid grid-cols-[40px_1fr] gap-x-4 gap-y-1 py-4 md:grid-cols-[40px_240px_1fr]">
               <span className="id text-muted">4</span>
-              <span className="font-medium">Device and sensor catalogue</span>
+              <span className="font-medium">Device and sensor catalog</span>
               <span className="col-start-2 text-muted md:col-start-auto">The device population and its measurement types.</span>
             </li>
             <li className="grid grid-cols-[40px_1fr] gap-x-4 gap-y-1 py-4 md:grid-cols-[40px_240px_1fr]">

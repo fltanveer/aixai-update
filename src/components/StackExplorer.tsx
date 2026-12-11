@@ -6,17 +6,79 @@ import { f, iso, type Origin } from "@/lib/iso";
 
 /** The extended stack: ten isometric slabs, L7 at the top to G2 at the bottom; select one to read it. */
 export const LAYERS: [string, string, string][] = [
-  ["L7", "Application", "Operational semantics. ONVIF for imaging, BACnet and Modbus for building and process equipment, OSDP for access control, MQTT and HTTP for telemetry and transactions."],
-  ["L6", "Presentation", "Encoding and encryption — TLS, JSON, XML."],
-  ["L5", "Session", "Session establishment and synchronisation — RTP and RTCP state for media, SOAP envelopes for web services."],
+  ["L7", "Application", "Operational semantics. ONVIF for imaging, BACnet and Modbus for building and process equipment, OSDP for access control, MQTT and HTTP for telemetry and transactions. SIP for voice and audio endpoints: registration and call control against an on-premises PBX."],
+  ["L6", "Presentation", "Encoding and encryption — TLS, JSON, XML; G.711 and Opus for audio, SRTP for its encryption."],
+  ["L5", "Session", "Session establishment and synchronization — SDP, carried in SIP, negotiates each audio session between endpoint and PBX; RTP and RTCP carry and report on the media. SOAP envelopes for web services."],
   ["L4", "Transport", "End-to-end delivery — TCP, UDP, QUIC."],
   ["L3", "Network", "Addressing and routing — IPv4, IPv6."],
   ["L2", "Data link", "Frame delivery on the link. Ethernet MAC per IEEE 802.3; PLCA at the Reconciliation Sublayer per IEEE 802.3cg Clause 148 on multidrop segments."],
-  ["L1", "Physical", "Signalling on the medium — the IEEE 802.3 PHY. 10BASE-T1L and 10BASE-T1S per IEEE 802.3cg-2019; 10BASE-T1M and the mixing segment per IEEE 802.3da."],
-  ["L0", "Media", "The transmission medium itself — balanced twisted-pair cabling, including installed two-conductor cabling qualified by field test rather than by category rating. ANSI/TIA-568 series; ANSI/TIA-568.5 and ANSI/TIA-5071 for single-pair cabling and its field qualification."],
-  ["G1", "Pathways and Spaces", "Conduit, cable tray, raceway, riser and equipment space. Determines whether a new run is physically possible and at what cost. ANSI/TIA-569; ANSI/TIA-942 for the data center spaces themselves."],
+  ["L1", "Physical", "Signaling on the medium — the IEEE 802.3 PHY. 10BASE-T1L and 10BASE-T1S per IEEE 802.3cg-2019; 10BASE-T1M and the mixing segment per IEEE 802.3da."],
+  ["L0", "Media", "The transmission medium itself — balanced twisted-pair cabling. Single-pair cabling is qualified by category rating, SP1-1000 and SP1-400, per ANSI/TIA-568.5. Cabling installation, and the reuse of installed two-conductor cabling, is confirmed by field test per ANSI/TIA-5071. ANSI/TIA-568 series."],
+  ["G1", "Pathways and Spaces", "Conduit, cable tray, raceway, riser and equipment space. Determines whether a new run is physically possible and at what cost. Cable outer diameter sets conduit fill: a one-pair 23 AWG cable is 0.165 inch across and a four-pair 22 AWG cable 0.244 to 0.380 inch, so the four-pair cable takes at least twice the conduit cross-section. ANSI/TIA-569; ANSI/TIA-942 for the data center spaces themselves."],
   ["G2", "Power", "Power delivered over the data pair, classified per node and budgeted across the segment, through to fault-managed power and conventional mains at the top end. IEEE 802.3 power clauses — PoDL, PoE, MPoE — and UL 1400 for fault-managed power."],
 ];
+
+/** Connectivity at each layer, for three topologies: a native endpoint, and two that go through a converter. */
+type Hop = string | null;
+const TOPO: { t: string; n: [number, string][] }[] = [
+  { t: "Native endpoint on an SPE link segment (T1L)", n: [[0, "AI node"], [116, "Switch"], [340, "T1L endpoint"]] },
+  { t: "Native endpoints on an SPE mixing segment (T1S/T1M)", n: [[0, "AI node"], [116, "Switch"], [340, "T1S/T1M endpoints"]] },
+  { t: "Through a converter, to a BASE-T/PoE endpoint", n: [[0, "AI node"], [116, "Switch"], [232, "Converter"], [340, "BASE-T endpoint"]] },
+  { t: "Through a converter, to native endpoints on an SPE mixing segment (T1S/T1M)", n: [[0, "AI node"], [116, "Switch"], [232, "Converter"], [340, "T1S/T1M endpoints"]] },
+];
+/** A string runs end to end in every topology; otherwise one label per hop, per topology (null: the layer does not use that hop). */
+const HOPS: Record<string, string | Hop[][]> = {
+  L7: "SIP \u00b7 BACnet \u00b7 ONVIF \u00b7 MQTT",
+  L6: "TLS \u00b7 JSON \u00b7 audio codecs",
+  L5: "SDP session \u00b7 RTP media",
+  L4: "TCP \u00b7 UDP \u00b7 QUIC",
+  L3: "IP address to IP address",
+  L2: [["Ethernet MAC", "Ethernet MAC"], ["Ethernet MAC", "MAC with PLCA"], ["Ethernet MAC", "Ethernet MAC", "Ethernet MAC"], ["Ethernet MAC", "Ethernet MAC", "MAC with PLCA"]],
+  L1: [["10/100/1000BASE-T", "10BASE-T1L"], ["10/100/1000BASE-T", "10BASE-T1S/T1M"], ["10/100/1000BASE-T", "10BASE-T1L", "10/100BASE-T"], ["10/100/1000BASE-T", "10BASE-T1L", "10BASE-T1S/T1M"]],
+  L0: [["multipair cabling", "SPE link segment|T1L (1000 m)"], ["multipair cabling", "SPE mixing segment|T1S/T1M"], ["multipair cabling", "SPE link segment|T1L (1000 m)", "multipair cabling"], ["multipair cabling", "SPE link segment|T1L (1000 m)", "SPE mixing segment|T1S/T1M"]],
+  G1: [["equipment space", "tray \u00b7 conduit \u00b7 riser"], ["equipment space", "tray \u00b7 conduit \u00b7 riser"], ["equipment space", "tray \u00b7 conduit \u00b7 riser", "device space"], ["equipment space", "tray \u00b7 conduit \u00b7 riser", "device space"]],
+  G2: [[null, "SPoE"], [null, "MPoE"], [null, "SPoE", "PoE"], [null, "SPoE", "MPoE"]],
+};
+const BW = 92, LW = 100, BH = 26, TOP = 30; // LW: the endpoint box, wider for its label
+
+function LayerPath({ code }: { code: string }) {
+  const h = HOPS[code];
+  /* a label may be set on two lines, split at "|"; the rows are then taller */
+  const two = typeof h !== "string" && (h ?? []).some((r) => r.some((t) => !!t && t.includes("|")));
+  const ROW = two ? 86 : 72, PAD = two ? 47 : 34;
+  const said = TOPO.map((row, r) => row.t + ": " + (typeof h === "string" ? h : (h?.[r] ?? []).map((t, k) => (t ? `${row.n[k][1]} to ${row.n[k + 1][1]}, ${t.replace("|", " ")}` : "")).filter(Boolean).join("; "))).join(". ");
+  return (
+    <svg className="mt-6 block w-full" viewBox={`-1 0 442 ${TOP + ROW * TOPO.length - 4}`} role="img" aria-label={code + ": connectivity to the endpoint. " + said}>
+      <text x={0} y={14} className="svt">{code + " \u00b7 connectivity to the endpoint"}</text>
+      {TOPO.map((row, r) => {
+        const y = TOP + r * ROW, by = y + PAD, mid = by + BH / 2, last = row.n.length - 1;
+        const hops: Hop[] = typeof h === "string" ? [] : h?.[r] ?? [];
+        const used = new Set<number>(typeof h === "string" ? [0, last] : hops.flatMap((t, k) => (t ? [k, k + 1] : [])));
+        return (
+          <g key={row.t}>
+            <text x={0} y={y + 6} className="svt" style={{ fontSize: 11 }}>{row.t}</text>
+            {row.n.slice(0, -1).map(([x], k) => {
+              const x2 = row.n[k + 1][0], t = hops[k], on = typeof h === "string" || !!t;
+              return (
+                <g key={k}>
+                  <line x1={x + BW} y1={mid} x2={x2} y2={mid} stroke={on ? "#C99A00" : "#A3A094"} strokeWidth={on ? 3 : 1.5} strokeLinecap="round" />
+                  {t && <text y={by - 6 - (t.includes("|") ? 13 : 0)} textAnchor="middle" className="svt" fill="#17160F" style={{ fontSize: 11 }}>{t.split("|").map((ln, i) => <tspan key={i} x={(x + BW + x2) / 2} dy={i ? 13 : 0}>{ln}</tspan>)}</text>}
+                </g>
+              );
+            })}
+            {typeof h === "string" && <text x={(row.n[0][0] + row.n[last][0] + BW) / 2} y={by - 6} textAnchor="middle" className="svt" fill="#17160F" style={{ fontSize: 11 }}>{h}</text>}
+            {row.n.map(([x, name], k) => (
+              <g key={name}>
+                <rect x={x} y={by} width={k === last ? LW : BW} height={BH} rx={6} fill={used.has(k) ? "#FFF6CC" : "#FFFFFE"} stroke={used.has(k) ? "#17160F" : "#A3A094"} strokeWidth={1.2} strokeDasharray={used.has(k) ? undefined : "3 3"} />
+                <text x={x + (k === last ? LW : BW) / 2} y={by + 17} textAnchor="middle" className="svt" fill={used.has(k) ? "#17160F" : "#5D5B52"} style={{ fontSize: 11 }}>{name}</text>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 const o: Origin = { cx: 420, cy: 392, s: 21 };
 const GAP = 1.75;
@@ -136,6 +198,7 @@ export default function StackExplorer() {
           <div key={sel} className="stack-fade mt-6" aria-live="polite">
             <h3 className="d text-3xl md:text-[34px]">{name}</h3>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">{body}</p>
+            <LayerPath code={code} />
           </div>
 
           <div className="mt-auto pt-10">
